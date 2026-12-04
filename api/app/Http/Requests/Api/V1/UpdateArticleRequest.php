@@ -9,6 +9,8 @@ use Illuminate\Validation\Rule;
 
 class UpdateArticleRequest extends FormRequest
 {
+    use ChecksPublishRight;
+
     public function authorize(): bool
     {
         return $this->user()?->can('update', $this->route('article')) ?? false;
@@ -36,7 +38,7 @@ class UpdateArticleRequest extends FormRequest
             ],
             'category_id' => ['sometimes', 'nullable', 'integer', Rule::exists('categories', 'id')],
             'author_id' => ['sometimes', 'nullable', 'integer', Rule::exists('authors', 'id')],
-            'status' => ['sometimes', Rule::enum(ArticleStatus::class)],
+            'status' => $this->statusRules(),
             'published_at' => ['sometimes', 'nullable', 'date', Rule::requiredIf(fn () => $this->input('status') === ArticleStatus::Scheduled->value)],
             'is_featured' => ['sometimes', 'boolean'],
             'is_breaking' => ['sometimes', 'boolean'],

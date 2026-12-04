@@ -15,3 +15,8 @@ Each entry lists new environment variables and seeders to run, because upgrades 
 - New: nested categories, tags, author profiles. Public endpoints: latest (filter by category, tag, author, featured, breaking), most read, full-text search, article detail with related stories, tags, authors.
 - New permissions `articles.*`, `tags.*`, `authors.*` (replace `posts.*`); run `php artisan db:seed` after migrating. Demo news: `php artisan db:seed --class="Database\Seeders\Site\SiteDataSeeder"`.
 - `LOCALE_SUPPORTED` defaults to `en,bn`.
+
+### Phase NP2: newsroom admin
+- Article list with search, status, category and author filters and a bulk status action; a full-page editor (both languages, rich text, cover image, tags, SEO, scheduling, revision history with restore); tags and authors screens; nested categories.
+- New roles `writer` and `editor` (plus `admin`) and the permission `articles.publish`; run `php artisan db:seed` after migrating.
+- Homepage manager: lead story, top stories and editor's picks, served at `GET /v1/public/homepage`.

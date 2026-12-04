@@ -514,6 +514,73 @@
                 }
             }
         },
+        "/v1/articles/bulk-status": {
+            "post": {
+                "operationId": "article.bulkStatus",
+                "description": "Sets `draft`, `in_review` or `published` on up to 100 articles. Articles the user may not change (live ones, for a\nwriter) are skipped; the response says how many were updated and which ids were skipped.",
+                "summary": "Change the status of several articles",
+                "tags": [
+                    "Article"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BulkArticleStatusRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "updated": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "skipped": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "updated",
+                                                "skipped"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/v1/articles": {
             "get": {
                 "operationId": "articles.index",
@@ -928,6 +995,77 @@
                 "responses": {
                     "204": {
                         "description": "No content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            }
+        },
+        "/v1/articles/{article}/revisions/{revision}/restore": {
+            "post": {
+                "operationId": "article.restoreRevision",
+                "description": "Puts a revision's title and body (both languages) back on the article. The text it replaces becomes a new revision.",
+                "summary": "Restore a revision",
+                "tags": [
+                    "Article"
+                ],
+                "parameters": [
+                    {
+                        "name": "article",
+                        "in": "path",
+                        "required": true,
+                        "description": "The article ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "revision",
+                        "in": "path",
+                        "required": true,
+                        "description": "The revision ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`ArticleResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/ArticleResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "category",
+                                                        "author",
+                                                        "tags"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -2564,6 +2702,203 @@
                 }
             }
         },
+        "/v1/public/homepage": {
+            "get": {
+                "operationId": "homepage.publicShow",
+                "description": "The lead story, top stories and editor's picks, each a list of published articles in the editors' order.\nArticles that are not live yet are left out. No authentication.",
+                "summary": "Homepage slots (public)",
+                "tags": [
+                    "Homepage"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "key": {
+                                                        "type": "string"
+                                                    },
+                                                    "label": {
+                                                        "type": "string"
+                                                    },
+                                                    "limit": {
+                                                        "type": "string"
+                                                    },
+                                                    "articles": {
+                                                        "type": "array",
+                                                        "items": {}
+                                                    }
+                                                },
+                                                "required": [
+                                                    "key",
+                                                    "label",
+                                                    "limit",
+                                                    "articles"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/homepage-slots": {
+            "get": {
+                "operationId": "homepage.index",
+                "description": "Every slot with its articles, whatever their status, so editors see what is pinned.",
+                "summary": "List homepage slots",
+                "tags": [
+                    "Homepage"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "key": {
+                                                        "type": "string"
+                                                    },
+                                                    "label": {
+                                                        "type": "string"
+                                                    },
+                                                    "limit": {
+                                                        "type": "string"
+                                                    },
+                                                    "articles": {
+                                                        "type": "array",
+                                                        "items": {}
+                                                    }
+                                                },
+                                                "required": [
+                                                    "key",
+                                                    "label",
+                                                    "limit",
+                                                    "articles"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    }
+                }
+            }
+        },
+        "/v1/homepage-slots/{slot}": {
+            "put": {
+                "operationId": "homepage.update",
+                "description": "Replaces the slot with `article_ids`, in order. The slot's size limit applies.",
+                "summary": "Fill a homepage slot",
+                "tags": [
+                    "Homepage"
+                ],
+                "parameters": [
+                    {
+                        "name": "slot",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateHomepageSlotRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "key": {
+                                                    "type": "string"
+                                                },
+                                                "label": {
+                                                    "type": "string"
+                                                },
+                                                "limit": {
+                                                    "type": "string"
+                                                },
+                                                "articles": {
+                                                    "type": "array",
+                                                    "items": {}
+                                                }
+                                            },
+                                            "required": [
+                                                "key",
+                                                "label",
+                                                "limit",
+                                                "articles"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/v1/meta/locales": {
             "get": {
                 "operationId": "v1.locales",
@@ -3681,7 +4016,7 @@
         },
         "/v1/hero": {
             "get": {
-                "operationId": "v1.sectionPanel.show_21",
+                "operationId": "v1.sectionPanel.show_22",
                 "description": "Title and text (both languages) and image of the hero or about section.",
                 "summary": "Show a section panel",
                 "tags": [
@@ -3715,7 +4050,7 @@
                 }
             },
             "patch": {
-                "operationId": "v1.sectionPanel.update_22",
+                "operationId": "v1.sectionPanel.update_23",
                 "description": "Partial update of the title and text (both languages).",
                 "summary": "Update a section panel",
                 "tags": [
@@ -3763,7 +4098,7 @@
         },
         "/v1/hero/image": {
             "post": {
-                "operationId": "v1.sectionPanel.storeImage_23",
+                "operationId": "v1.sectionPanel.storeImage_24",
                 "description": "Multipart field `image` (jpeg, png or webp). Replaces the current image.",
                 "summary": "Upload the section image",
                 "tags": [
@@ -3810,7 +4145,7 @@
                 }
             },
             "delete": {
-                "operationId": "v1.sectionPanel.destroyImage_24",
+                "operationId": "v1.sectionPanel.destroyImage_25",
                 "summary": "Remove the section image",
                 "tags": [
                     "SectionPanel"
@@ -3845,7 +4180,7 @@
         },
         "/v1/about": {
             "get": {
-                "operationId": "v1.sectionPanel.show_25",
+                "operationId": "v1.sectionPanel.show_26",
                 "description": "Title and text (both languages) and image of the hero or about section.",
                 "summary": "Show a section panel",
                 "tags": [
@@ -3879,7 +4214,7 @@
                 }
             },
             "patch": {
-                "operationId": "v1.sectionPanel.update_26",
+                "operationId": "v1.sectionPanel.update_27",
                 "description": "Partial update of the title and text (both languages).",
                 "summary": "Update a section panel",
                 "tags": [
@@ -3927,7 +4262,7 @@
         },
         "/v1/about/image": {
             "post": {
-                "operationId": "v1.sectionPanel.storeImage_27",
+                "operationId": "v1.sectionPanel.storeImage_28",
                 "description": "Multipart field `image` (jpeg, png or webp). Replaces the current image.",
                 "summary": "Upload the section image",
                 "tags": [
@@ -3974,7 +4309,7 @@
                 }
             },
             "delete": {
-                "operationId": "v1.sectionPanel.destroyImage_28",
+                "operationId": "v1.sectionPanel.destroyImage_29",
                 "summary": "Remove the section image",
                 "tags": [
                     "SectionPanel"
@@ -5665,7 +6000,7 @@
                             "integer",
                             "null"
                         ],
-                        "description": "The login behind a profile is private: only signed-in staff see it."
+                        "description": "The login behind a profile is private: it is left out of every public route."
                     },
                     "name": {
                         "type": "string"
@@ -5727,6 +6062,33 @@
                     "updated_at"
                 ],
                 "title": "AuthorResource"
+            },
+            "BulkArticleStatusRequest": {
+                "type": "object",
+                "properties": {
+                    "ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "minItems": 1,
+                        "maxItems": 100,
+                        "uniqueItems": true
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "draft",
+                            "in_review",
+                            "published"
+                        ]
+                    }
+                },
+                "required": [
+                    "ids",
+                    "status"
+                ],
+                "title": "BulkArticleStatusRequest"
             },
             "CategoryResource": {
                 "type": "object",
@@ -7081,6 +7443,23 @@
                     }
                 },
                 "title": "UpdateGalleryItemRequest"
+            },
+            "UpdateHomepageSlotRequest": {
+                "type": "object",
+                "properties": {
+                    "article_ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "maxItems": 0,
+                        "uniqueItems": true
+                    }
+                },
+                "required": [
+                    "article_ids"
+                ],
+                "title": "UpdateHomepageSlotRequest"
             },
             "UpdateMenuRequest": {
                 "type": "object",

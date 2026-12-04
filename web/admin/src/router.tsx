@@ -7,8 +7,11 @@ import { AppShell } from './layout/AppShell'
 import { messages } from './messagesConfig'
 import { modules } from './modules'
 import { Callback, SignedOut } from './pages/auth'
+import { ArticleEditor } from './pages/ArticleEditor'
+import { ArticlesPage } from './pages/Articles'
 import { Dashboard } from './pages/Dashboard'
 import { NotFound } from './pages/errors'
+import { HomepagePage } from './pages/Homepage'
 import { MessagesPage } from './pages/Messages'
 import { ProfilePage } from './pages/Profile'
 import { SettingsPage } from './pages/Settings'
@@ -26,7 +29,7 @@ function GalleryPage({ config }: { config: CrudConfig }) {
 }
 
 /** Modules that need more than the plain page; everything else renders CrudPage directly. */
-const pages: Record<string, ComponentType<{ config: CrudConfig }>> = { gallery: GalleryPage }
+const pages: Record<string, ComponentType<{ config: CrudConfig }>> = { gallery: GalleryPage, articles: () => <ArticlesPage /> }
 
 export const router = createBrowserRouter([
   // Public: the OAuth redirect target, the post-logout page and the theme showcase.
@@ -50,6 +53,10 @@ export const router = createBrowserRouter([
           </RequirePermission>
         ),
       },
+      // The article editor is a full page (the list is ArticlesPage, from `pages` above).
+      { path: 'articles/new', element: <RequirePermission permission="articles.create"><ArticleEditor /></RequirePermission> },
+      { path: 'articles/:id', element: <RequirePermission permission="articles.view"><ArticleEditor /></RequirePermission> },
+      { path: 'homepage', element: <RequirePermission permission="homepage.view"><HomepagePage /></RequirePermission> },
       ...modules.map((config) => {
         const Page = pages[config.key] ?? CrudPage
 

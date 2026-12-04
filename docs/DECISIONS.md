@@ -82,3 +82,13 @@ profile `e2e`), not in the node container: Alpine's Chromium would not install r
 - **Views**: `view_count` is raised by a plain query (`toBase()->increment`) on each public detail request, so it never touches `updated_at`, model events or the revalidate webhook. Next's page cache means a cached page is counted when it is regenerated, not per reader; exact counting is a later decision.
 - **Search** uses MariaDB FULLTEXT indexes (`articles_search_first`, `articles_search_second`) plus a substring match on titles, because the default full-text tokenizer splits Bangla words unreliably. InnoDB indexes only committed rows, so tests cover the title match and the demo database covers the full-text path.
 - **Locales**: `LOCALE_SUPPORTED` now defaults to `en,bn` (this product is bilingual); `bn` is the second language stored in the `*_2nd` columns.
+
+## 014 - Newsroom roles and homepage slots (NP2)
+2026-12-04. Three roles, seeded by `NewsModuleSeeder` (additive, so an owner can still adjust them in Roles):
+- **writer**: view/create/update articles, create tags, view categories and authors. Cannot publish, schedule or delete, and cannot change an article once it is published or scheduled (`ArticlePolicy::update`).
+- **editor**: everything in the newsroom including `articles.publish`, delete, taxonomy, and the homepage.
+- **admin**: every permission.
+`articles.publish` is the line between the roles: a request that sets `published` or `scheduled` without it fails validation (`ChecksPublishRight`). There is no per-author ownership rule yet; a writer can edit any draft.
+- **Bulk status** (`POST /v1/articles/bulk-status`) offers draft, in review and published (scheduling needs a time, so it stays in the editor). Rows the user may not change are skipped and reported, not failed.
+- **Revisions** are restored with `POST /v1/articles/{id}/revisions/{id}/restore`; the text it replaces becomes a new revision, so a restore can be undone.
+- **Homepage slots** are the table `homepage_slots` (slot, position, article). The slots and their sizes are fixed in `HomepageSlot::SLOTS` (lead 1, top stories 5, editor's picks 4); the public endpoint returns only live articles, so a pinned scheduled story appears when its time comes.

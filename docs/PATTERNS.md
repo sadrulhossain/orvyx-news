@@ -121,3 +121,8 @@ singleton reference: Settings. Paths below are relative to `api/app` unless note
 - A new service needs `restart: always`, a `healthcheck`, the `logging` anchor and a `depends_on` with `condition: service_healthy`.
 - The portal builds on first container start (it needs the API); bump `IMAGE_ID` per release. The php entrypoint migrates and caches config; seeders are run by hand (UPGRADE.md).
 - Backups: `scripts/backup.sh` / `restore.sh`. Anything new that holds state (a volume) must be added to both.
+
+## Newsroom admin (NP2)
+- A module that outgrows CrudPage keeps its CrudConfig (field list, columns) and overrides the page in `router.tsx` `pages`; the full-page editor reuses the config's fields through `blank()` / `payload()` (`pages/ArticleEditor.tsx`).
+- Permission-gated field values: put the rule in the FormRequest (trait `ChecksPublishRight`) and hide the option in the UI; never only one of the two.
+- Bulk actions return `{updated, skipped}` instead of failing the whole request when some rows are not allowed.

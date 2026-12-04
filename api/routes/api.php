@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\GalleryItemController;
 use App\Http\Controllers\Api\V1\GalleryItemImageController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\HomepageController;
 use App\Http\Controllers\Api\V1\LocalesController;
 use App\Http\Controllers\Api\V1\LogoutController;
 use App\Http\Controllers\Api\V1\MeController;
@@ -46,6 +47,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('public/articles/popular', [ArticleController::class, 'publicPopular']);
         Route::get('public/articles/search', [ArticleController::class, 'publicSearch']);
         Route::get('public/articles/{slug}', [ArticleController::class, 'publicShow']);
+        Route::get('public/homepage', [HomepageController::class, 'publicShow']);
         Route::get('public/tags', [TagController::class, 'publicIndex']);
         Route::get('public/authors', [AuthorController::class, 'publicIndex']);
         Route::get('public/authors/{slug}', [AuthorController::class, 'publicShow']);
@@ -100,7 +102,11 @@ Route::prefix('v1')->group(function (): void {
 
         // Blog
         Route::apiResource('categories', CategoryController::class);
+        Route::post('articles/bulk-status', [ArticleController::class, 'bulkStatus']);
         Route::apiResource('articles', ArticleController::class);
+        Route::post('articles/{article}/revisions/{revision}/restore', [ArticleController::class, 'restoreRevision'])->scopeBindings();
+        Route::get('homepage-slots', [HomepageController::class, 'index']);
+        Route::put('homepage-slots/{slot}', [HomepageController::class, 'update']);
         Route::get('articles/{article}/revisions', [ArticleController::class, 'revisions']);
         Route::post('articles/{article}/image', [ArticleImageController::class, 'store']);
         Route::delete('articles/{article}/image', [ArticleImageController::class, 'destroy']);

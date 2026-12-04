@@ -10,6 +10,8 @@ use Illuminate\Validation\Rule;
 
 class StoreArticleRequest extends FormRequest
 {
+    use ChecksPublishRight;
+
     public function authorize(): bool
     {
         return $this->user()?->can('create', Article::class) ?? false;
@@ -35,7 +37,7 @@ class StoreArticleRequest extends FormRequest
             'slug' => ['required', 'string', 'max:150', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', Rule::unique('articles', 'slug')],
             'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')],
             'author_id' => ['nullable', 'integer', Rule::exists('authors', 'id')],
-            'status' => ['sometimes', Rule::enum(ArticleStatus::class)],
+            'status' => $this->statusRules(),
             'published_at' => ['nullable', 'date', Rule::requiredIf(fn () => $this->input('status') === ArticleStatus::Scheduled->value)],
             'is_featured' => ['sometimes', 'boolean'],
             'is_breaking' => ['sometimes', 'boolean'],

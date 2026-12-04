@@ -215,4 +215,40 @@ export const modules: CrudConfig[] = [
       { name: 'icon', label: 'Icon', type: 'icon', hint: 'Shown beside the menu entry in the sidebar.' },
     ],
   },
+  {
+    key: 'tags',
+    path: '/tags',
+    title: 'Tags',
+    noun: 'Tag',
+    endpoint: '/v1/tags',
+    rowLabel: (r) => String(r.name),
+    columns: [
+      { key: 'name', header: 'Name' },
+      { key: 'slug', header: 'Slug' },
+    ],
+    fields: [
+      { name: 'name', label: 'Name', bilingual: true, required: true },
+      { name: 'slug', label: 'Slug', required: true, hint: 'Lowercase letters, numbers and dashes.' },
+    ],
+  },
+  {
+    key: 'authors',
+    path: '/authors',
+    title: 'Authors',
+    noun: 'Author',
+    endpoint: '/v1/authors',
+    image: true,
+    rowLabel: (r) => String(r.name),
+    columns: [
+      { key: 'image', header: 'Photo', render: thumb },
+      { key: 'name', header: 'Name' },
+      { key: 'title', header: 'Title' },
+    ],
+    fields: [
+      { name: 'name', label: 'Name', bilingual: true, required: true },
+      { name: 'slug', label: 'Slug', required: true, hint: 'Lowercase letters, numbers and dashes. Used in the author page URL.' },
+      { name: 'title', label: 'Job title', bilingual: true },
+      { name: 'bio', label: 'Bio', type: 'textarea', bilingual: true },
+    ],
+  },
 ]
