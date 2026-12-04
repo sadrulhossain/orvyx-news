@@ -38,7 +38,7 @@ export function getMessages(locale: string): Messages {
 
 /** Replaces {site}, {email} ... in a message. */
 export function fill(text: string, values: Record<string, string | null | undefined>): string {
-  return text.replace(/{(w+)}/g, (_, key: string) => values[key] ?? '')
+  return text.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '')
 }
 
 /** Browser-facing path of `path` ("/", "/blog") in `locale`. `fallback` is the unprefixed locale (the server's default). */

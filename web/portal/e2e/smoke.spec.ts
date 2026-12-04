@@ -40,15 +40,23 @@ test('contact form submits', async ({ page }) => {
   await expect(page.getByRole('status')).toBeVisible()
 })
 
-test('blog detail', async ({ page }) => {
-  await page.goto('/blog')
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  const first = page.locator('main a[href*="/blog/"]').first()
-  test.skip((await first.count()) === 0, 'no published posts')
+test('article detail', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toBeAttached()
+  const first = page.locator('main a[href*="/article/"]').first()
+  test.skip((await first.count()) === 0, 'no published articles')
 
   await first.click()
-  await expect(page).toHaveURL(/\/blog\/[a-z0-9-]+$/)
+  await expect(page).toHaveURL(/\/article\/[a-z0-9-]+$/)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   // A script's text is not rendered, so read textContent rather than the visible text.
-  await expect.poll(() => page.locator('script[type="application/ld+json"]').first().evaluate((el) => el.textContent)).toContain('"Article"')
+  await expect.poll(() => page.locator('script[type="application/ld+json"]').first().evaluate((el) => el.textContent)).toContain('"NewsArticle"')
+})
+
+test('search finds a story', async ({ page }) => {
+  await page.goto('/search')
+  await page.getByRole('searchbox').first().fill('ferry')
+  await page.getByRole('button', { name: /search/i }).last().click()
+  await expect(page).toHaveURL(/\/search\?q=ferry/)
+  await expect(page.getByRole('status')).toBeVisible()
 })

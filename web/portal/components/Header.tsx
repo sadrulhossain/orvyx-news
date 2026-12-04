@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { Section, Settings } from '../lib/api'
+import type { Category, Section, Settings } from '../lib/api'
 import { defaultLocale, localePath, locales, type Messages } from '../lib/i18n'
 import { SECTION_PAGES } from '../lib/section-page'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -7,15 +7,16 @@ import { MobileNav } from './MobileNav'
 import { NavDropdown } from './NavDropdown'
 import { SiteLogo } from './SiteLogo'
 
-/** Sticky glass header: logo, one link per visible section (the hero is the page top, contact has its own button), Blog, Contact. */
-export function Header({ locale, settings, sections, messages }: { locale: string; settings: Settings; sections: Section[]; messages: Messages }) {
+/** Sticky glass header: logo, an Explore menu of section pages, the top categories, Search, Contact. */
+export function Header({ locale, settings, sections, categories, messages }: { locale: string; settings: Settings; sections: Section[]; categories: Category[]; messages: Messages }) {
   const home = localePath(locale)
   const links = [
     ...sections
       .filter((s) => s.key !== 'hero' && s.key !== 'contact')
       .map((s) => ({ key: s.key, label: s.title, href: SECTION_PAGES[s.key] ? localePath(locale, SECTION_PAGES[s.key]) : `${home}#${s.key}` })),
   ]
-  const blog = localePath(locale, '/blog')
+  const topics = categories.filter((c) => c.parent_id === null).slice(0, 6).map((c) => ({ key: c.slug, label: c.name, href: localePath(locale, `/category/${c.slug}`) }))
+  const search = localePath(locale, '/search')
   const contact = localePath(locale, '/contact')
   const switcher = locales.length > 1 && <LanguageSwitcher current={locale} label={messages.language.label} locales={locales} unprefixed={defaultLocale} />
 
@@ -41,8 +42,13 @@ export function Header({ locale, settings, sections, messages }: { locale: strin
               ))}
             </NavDropdown>
           )}
-          <Link href={blog} className="rounded-full px-3 py-2 text-[0.95rem] font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-brand-700">
-            {messages.nav.blog}
+          {topics.map((c) => (
+            <Link key={c.key} href={c.href} className="rounded-full px-3 py-2 text-[0.95rem] font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-brand-700">
+              {c.label}
+            </Link>
+          ))}
+          <Link href={search} className="rounded-full px-3 py-2 text-[0.95rem] font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-brand-700">
+            {messages.nav.search}
           </Link>
           {switcher}
           <Link href={contact} className="ms-2 rounded-full bg-brand-600 px-5 py-2.5 text-[0.95rem] font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift">
@@ -61,8 +67,14 @@ export function Header({ locale, settings, sections, messages }: { locale: strin
                 {l.label}
               </Link>
             ))}
-            <Link href={blog} className="rounded-md px-4 py-3 text-lg font-medium text-ink hover:bg-brand-50">
-              {messages.nav.blog}
+            {topics.length > 0 && <p className="px-4 pt-1 text-xs font-semibold tracking-widest text-ink-muted uppercase">{messages.nav.categories}</p>}
+            {topics.map((c) => (
+              <Link key={c.key} href={c.href} className="rounded-md py-3 ps-8 pe-4 text-lg font-medium text-ink hover:bg-brand-50">
+                {c.label}
+              </Link>
+            ))}
+            <Link href={search} className="rounded-md px-4 py-3 text-lg font-medium text-ink hover:bg-brand-50">
+              {messages.nav.search}
             </Link>
             <Link href={contact} className="mt-2 rounded-full bg-brand-600 px-5 py-3 text-center text-lg font-semibold text-white">
               {messages.nav.contact}

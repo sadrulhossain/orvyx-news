@@ -9,7 +9,7 @@ export function siteUrl(): string {
 
 export const absolute = (path: string): string => `${siteUrl()}${path}`
 
-/** Canonical plus one hreflang per locale (and x-default) for the same page. Paths are unprefixed ("/blog"). */
+/** Canonical plus one hreflang per locale (and x-default) for the same page. Paths are unprefixed ("/article/slug"). */
 export function alternates(locale: string, path: string): NonNullable<Metadata['alternates']> {
   return {
     canonical: localePath(locale, path),
@@ -85,24 +85,51 @@ export function localBusinessJsonLd(settings: Settings, locale: string): Record<
   })
 }
 
-/** schema.org Article for a blog post; the publisher is the business. */
-export function articleJsonLd(post: Article, settings: Settings, locale: string): Record<string, unknown> {
-  const url = absolute(localePath(locale, `/blog/${post.slug}`))
+/** schema.org NewsArticle; a named author gets a Person with their page, the site is the publisher. */
+export function newsArticleJsonLd(article: Article, settings: Settings, locale: string): Record<string, unknown> {
+  const url = absolute(localePath(locale, `/article/${article.slug}`))
+  const publisher = { '@type': 'Organization', name: settings.site_name, url: absolute(localePath(locale)), logo: settings.logo ? { '@type': 'ImageObject', url: settings.logo.url } : undefined }
 
   return clean({
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.title,
-    description: post.seo_description ?? post.summary,
-    image: post.image?.url,
-    datePublished: post.published_at ?? post.updated_at,
-    dateModified: post.updated_at,
+    '@type': 'NewsArticle',
+    headline: article.title.slice(0, 110),
+    description: article.seo_description || article.summary,
+    image: article.image ? [article.image.url] : undefined,
+    datePublished: article.published_at ?? article.updated_at,
+    dateModified: article.updated_at,
     inLanguage: locale,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
-    articleSection: post.category?.name,
-    author: { '@type': 'Organization', name: settings.site_name },
-    publisher: { '@type': 'Organization', name: settings.site_name },
+    articleSection: article.category?.name,
+    keywords: article.tags.length ? article.tags.map((t) => t.name).join(', ') : undefined,
+    isAccessibleForFree: true,
+    author: article.author
+      ? { '@type': 'Person', name: article.author.name, url: absolute(localePath(locale, `/author/${article.author.slug}`)) }
+      : { '@type': 'Organization', name: settings.site_name },
+    publisher,
+  })
+}
+
+/** schema.org BreadcrumbList for `trail` (name + unprefixed path), ending at the current page. */
+export function breadcrumbJsonLd(trail: { name: string; path: string }[], locale: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: absolute(localePath(locale, item.path)) })),
+  }
+}
+
+/** schema.org WebSite with a search action, for the homepage. */
+export function websiteJsonLd(settings: Settings, locale: string): Record<string, unknown> {
+  return clean({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: settings.site_name,
+    description: settings.tagline,
+    url: absolute(localePath(locale)),
+    inLanguage: locale,
+    potentialAction: { '@type': 'SearchAction', target: `${absolute(localePath(locale, '/search'))}?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
   })
 }
 

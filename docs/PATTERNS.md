@@ -126,3 +126,9 @@ singleton reference: Settings. Paths below are relative to `api/app` unless note
 - A module that outgrows CrudPage keeps its CrudConfig (field list, columns) and overrides the page in `router.tsx` `pages`; the full-page editor reuses the config's fields through `blank()` / `payload()` (`pages/ArticleEditor.tsx`).
 - Permission-gated field values: put the rule in the FormRequest (trait `ChecksPublishRight`) and hide the option in the UI; never only one of the two.
 - Bulk actions return `{updated, skipped}` instead of failing the whole request when some rows are not allowed.
+
+## Reader portal (NP3)
+- News data goes through `lib/api.ts` (`getArticles`, `searchArticles`, `getPopular`, `getHomepage`, `getArticle`, `getTags`, `getAuthor`); a new public resource needs its tag in `TAGS`.
+- Lists use `components/news/ArticleCard` (variants lead, card, row, compact) and `Pagination` with `pageParam()`; pages build links with `localePath()`.
+- Text with placeholders: `fill(messages.news.x, { name })`. Add every key to `en.json` and `second.json`.
+- Structured data lives in `lib/seo.ts`; a page that has a category also emits `breadcrumbJsonLd`.

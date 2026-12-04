@@ -3,9 +3,10 @@
     "label": "প্রধান মেনু",
     "home": "হোম",
     "skip": "মূল অংশে যান",
-    "blog": "ব্লগ",
     "contact": "যোগাযোগ",
-    "explore": "ঘুরে দেখুন"
+    "explore": "ঘুরে দেখুন",
+    "search": "অনুসন্ধান",
+    "categories": "বিভাগ"
   },
   "language": {
     "label": "ভাষা"
@@ -101,20 +102,6 @@
       }
     ]
   },
-  "blog": {
-    "title": "ব্লগ",
-    "intro": "খবর ও লেখা।",
-    "all": "সব",
-    "categories": "বিভাগ",
-    "empty": "এখনও কোনো লেখা নেই।",
-    "readMore": "আরও পড়ুন",
-    "published": "প্রকাশিত",
-    "back": "ব্লগে ফিরে যান",
-    "pagination": "পাতা",
-    "previous": "আগের",
-    "next": "পরের",
-    "pageOf": "{last} পাতার মধ্যে {page}"
-  },
   "contactPage": {
     "title": "যোগাযোগ করুন",
     "intro": "আমাদের একটি বার্তা পাঠান, আমরা শীঘ্রই উত্তর দেব।",
@@ -136,5 +123,36 @@
     "errorCaptcha": "উত্তর ভুল ছিল বা মেয়াদ শেষ হয়েছে। নতুন প্রশ্নটি চেষ্টা করুন।",
     "errorFields": "অনুগ্রহ করে চিহ্নিত ঘরগুলো দেখুন।",
     "captchaLoading": "প্রশ্ন আসছে..."
+  },
+  "news": {
+    "latest": "সর্বশেষ খবর",
+    "topStories": "শীর্ষ খবর",
+    "editorsPicks": "সম্পাদকের বাছাই",
+    "mostRead": "সবচেয়ে বেশি পঠিত",
+    "breaking": "ব্রেকিং",
+    "moreIn": "{name} বিভাগের আরও খবর",
+    "empty": "এখনও কোনো খবর নেই।",
+    "readMore": "আরও পড়ুন",
+    "by": "লেখক: {name}",
+    "published": "প্রকাশিত",
+    "updated": "হালনাগাদ",
+    "related": "সম্পর্কিত খবর",
+    "tags": "ট্যাগ",
+    "subcategories": "এই বিভাগে",
+    "allStories": "সব খবর",
+    "authorStories": "{name}-এর লেখা",
+    "tagStories": "\"{name}\" ট্যাগের খবর",
+    "views": "{n} বার পঠিত",
+    "searchTitle": "অনুসন্ধান",
+    "searchLabel": "খবর খুঁজুন",
+    "searchPlaceholder": "খবর খুঁজুন",
+    "searchButton": "খুঁজুন",
+    "searchShort": "খুঁজতে অন্তত ২টি অক্ষর লিখুন।",
+    "searchResults": "\"{q}\" এর জন্য {count}টি ফলাফল",
+    "searchNone": "\"{q}\" এর সঙ্গে মেলে এমন কোনো খবর নেই।",
+    "pagination": "পাতা",
+    "previous": "আগের",
+    "next": "পরের",
+    "pageOf": "{last} পাতার মধ্যে {page}"
   }
 }

@@ -32,7 +32,7 @@ Pages visitors see (every one in both languages):
 | **About us** | The business story and team |
 | **Gallery** | Photo gallery |
 | **Team** | Staff profiles with photos |
-| **Blog** | Articles with categories, filtering and pages |
+| **News** | Front page, articles, categories, tags, author pages and search in both languages |
 | **Contact** | Contact form, opening hours, map link, social links |
 | **Privacy and Terms** | Legal pages |
 | **Friendly 404** | A branded "page not found" |
@@ -45,7 +45,7 @@ Pages visitors see (every one in both languages):
 | **Sections** | Show or hide homepage sections and drag them into the order they prefer |
 | **Team** | Staff profiles and photos |
 | **Gallery** | Upload many photos at once |
-| **Blog** | Rich-text editor, cover image, categories, draft or published, SEO title and description |
+| **Newsroom** | Rich-text editor, cover image, categories, tags, authors, review and scheduling, revisions, homepage slots, SEO |
 | **Contact messages** | Read, review and mark messages as read |
 | **Users and roles** | Invite staff, choose exactly what each role may do |
 | **Menus** | Reorder what appears in the admin sidebar |

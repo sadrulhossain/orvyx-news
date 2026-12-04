@@ -20,3 +20,9 @@ Each entry lists new environment variables and seeders to run, because upgrades 
 - Article list with search, status, category and author filters and a bulk status action; a full-page editor (both languages, rich text, cover image, tags, SEO, scheduling, revision history with restore); tags and authors screens; nested categories.
 - New roles `writer` and `editor` (plus `admin`) and the permission `articles.publish`; run `php artisan db:seed` after migrating.
 - Homepage manager: lead story, top stories and editor's picks, served at `GET /v1/public/homepage`.
+
+### Phase NP3: reader portal
+- New front page, article, category, tag, author and search pages in both languages; header with top categories and search; sitemap lists every article, category, tag and author.
+- `NewsArticle`, breadcrumb, website and person structured data; Open Graph for articles.
+- `/blog` is gone (404). Demo news now also pins the homepage slots.
+- Fixed `{placeholder}` replacement in portal messages.
