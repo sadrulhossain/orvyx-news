@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { getList, getPricing, type Faq, type GalleryItem, type Section, type Pricing, type Service, type Settings, type TeamMember, type Testimonial } from '../../lib/api'
+import { getList, type GalleryItem, type Section, type Settings, type TeamMember } from '../../lib/api'
 import { localePath, type Messages } from '../../lib/i18n'
 import { Picture } from '../Media'
-import { PricingPlans } from '../PricingPlans'
 import { DefaultMark } from '../SiteLogo'
 
 interface Ctx {
@@ -115,130 +114,6 @@ const About: SectionView = ({ section, page }) => {
   )
 }
 
-const Services: SectionView = async ({ section, locale, messages, page }) => {
-  const items = await getList<Service>(locale, 'services')
-
-  return (
-    <Frame section={section} page={page}>
-      {items.length === 0 ? (
-        <p className="text-center text-ink-muted">{messages.sections.empty}</p>
-      ) : (
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((s, i) => (
-            <li key={s.id} className={`${card} group flex flex-col`}>
-              {s.image ? (
-                <Picture image={s.image} sizes="48px" className="mb-5 size-12 rounded-md object-cover shadow-soft" />
-              ) : (
-                <span aria-hidden="true" className="mb-5 flex size-12 items-center justify-center rounded-md bg-gradient-to-br from-brand-500 to-brand-700 text-lg font-bold text-white shadow-soft">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-              )}
-              <h3 className="text-xl font-bold tracking-tight">
-                <Link href={localePath(locale, `/services/${s.id}`)} className="after:absolute after:inset-0 hover:text-brand-700">
-                  {s.title}
-                </Link>
-              </h3>
-              {s.description && <p className="mt-2 line-clamp-4 whitespace-pre-line text-ink-muted">{s.description}</p>}
-              <span aria-hidden="true" className="mt-auto pt-5 text-sm font-semibold text-brand-700">
-                {messages.sections.readMore}
-                <Arrow />
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Frame>
-  )
-}
-
-const PricingView: SectionView = async ({ section, locale, settings, messages, page }) => {
-  if (!page) {
-    // On Home: just the invitation; the prices live on their own page.
-    return (
-      <Frame section={section}>
-        <p className="text-center">
-          <Link href={localePath(locale, '/pricing')} className={btnPrimary}>
-            {messages.pricing.cta}
-            <Arrow />
-          </Link>
-        </p>
-      </Frame>
-    )
-  }
-
-  const plans = await getPricing(locale)
-  const groups = plans.reduce<{ id: number; title: string; plans: Pricing[] }[]>((all, plan) => {
-    const group = all.find((g) => g.id === plan.service_id)
-    if (group) group.plans.push(plan)
-    else all.push({ id: plan.service_id, title: plan.service?.title ?? '', plans: [plan] })
-
-    return all
-  }, [])
-
-  return (
-    <Frame section={section} page>
-      {groups.length === 0 ? (
-        <p className="text-center text-ink-muted">{messages.pricing.empty}</p>
-      ) : (
-        <div className="space-y-14">
-          {groups.map((g) => (
-            <section key={g.id} aria-labelledby={`pricing-service-${g.id}`}>
-              <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
-                <h2 id={`pricing-service-${g.id}`} className="font-display text-2xl font-extrabold tracking-tight">
-                  {g.title}
-                </h2>
-                <Link href={localePath(locale, `/services/${g.id}`)} className="font-semibold text-brand-700 hover:underline">
-                  {messages.pricing.viewService}
-                  <Arrow />
-                </Link>
-              </div>
-              <PricingPlans plans={g.plans} settings={settings} locale={locale} messages={messages} />
-            </section>
-          ))}
-        </div>
-      )}
-    </Frame>
-  )
-}
-
-const Testimonials: SectionView = async ({ section, locale, messages, page }) => {
-  const items = await getList<Testimonial>(locale, 'testimonials')
-
-  return (
-    <Frame section={section} page={page} dark>
-      {items.length === 0 ? (
-        <p className="text-center text-white/70">{messages.sections.empty}</p>
-      ) : (
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((t) => (
-            <li key={t.id} className="rounded-lg border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/10">
-              <figure className="flex h-full flex-col gap-5">
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-9 text-accent-400" fill="currentColor">
-                  <path d="M9.4 5C5.3 6.6 3 9.7 3 14v5h7v-6H6.6c.1-2.4 1.4-4 3.4-5zm9 0c-4.1 1.6-6.4 4.7-6.4 9v5h7v-6h-3.4c.1-2.4 1.4-4 3.4-5z" />
-                </svg>
-                <blockquote className="text-lg leading-relaxed text-white/90">{t.quote}</blockquote>
-                <figcaption className="mt-auto flex items-center gap-3">
-                  {t.image ? (
-                    <Picture image={t.image} sizes="48px" className="size-12 rounded-full object-cover ring-2 ring-white/30" />
-                  ) : (
-                    <span aria-hidden="true" className="flex size-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 font-bold text-white">
-                      {initial(t.author_name)}
-                    </span>
-                  )}
-                  <span>
-                    <strong className="block text-white">{t.author_name}</strong>
-                    {t.author_role && <span className="text-sm text-white/65">{t.author_role}</span>}
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Frame>
-  )
-}
-
 const Gallery: SectionView = async ({ section, locale, messages, page }) => {
   const items = await getList<GalleryItem>(locale, 'gallery')
 
@@ -261,32 +136,6 @@ const Gallery: SectionView = async ({ section, locale, messages, page }) => {
             </li>
           ))}
         </ul>
-      )}
-    </Frame>
-  )
-}
-
-const Faqs: SectionView = async ({ section, locale, messages, page }) => {
-  const items = await getList<Faq>(locale, 'faqs')
-
-  return (
-    <Frame section={section} page={page}>
-      {items.length === 0 ? (
-        <p className="text-center text-ink-muted">{messages.sections.empty}</p>
-      ) : (
-        <div className="mx-auto max-w-3xl space-y-3">
-          {items.map((f) => (
-            <details key={f.id} className="group rounded-md border border-line bg-surface shadow-soft open:border-brand-300 open:shadow-lift">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold marker:content-none [&::-webkit-details-marker]:hidden">
-                {f.question}
-                <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xl leading-none text-brand-700 transition-transform duration-200 group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="px-5 pb-5 whitespace-pre-line text-ink-muted">{f.answer}</p>
-            </details>
-          ))}
-        </div>
       )}
     </Frame>
   )
@@ -360,11 +209,7 @@ const Generic: SectionView = ({ section, page }) => (
 const views: Record<string, SectionView> = {
   hero: Hero,
   about: About,
-  services: Services,
-  pricing: PricingView,
-  testimonials: Testimonials,
   gallery: Gallery,
-  faq: Faqs,
   team: Team,
   contact: Contact,
 }

@@ -1,4 +1,4 @@
-# gd-business-site-boilerplate
+# orvyx-news
 
 ## Repo map
 - `api/` — Laravel API (PHP 8.5, MariaDB; cache, sessions and queue use the database)
@@ -25,3 +25,10 @@
    (done, deviations, decisions I must make), then STOP and wait for approval.
 8) Commits and PRs: never add a Claude signature, Co-Authored-By trailer, "Generated with" line
    or any other Claude attribution to commit messages, PR descriptions, code or docs. Anywhere.
+
+## Phase workflow
+1) Start from an up-to-date `main` (`git pull`), then create the phase branch `feature/phase-<id>-<slug>` named in the phase prompt.
+2) Build only what the phase prompt lists. Run targeted tests while working.
+3) At the end run `make check` once (stack up), tick the phase in docs/PHASES.md, commit with a plain message such as `phase NP1: articles and taxonomy API`, push the branch and give the pull request link.
+4) STOP and wait for the manual merge before the next phase. Never merge it yourself.
+5) Nothing in this repository may refer to the starter it was built from, and no image built here may reuse the starter's image names.

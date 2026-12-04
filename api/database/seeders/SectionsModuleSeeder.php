@@ -10,12 +10,8 @@ class SectionsModuleSeeder extends ModuleSeeder
     private const DEFAULTS = [
         'hero' => ['Welcome', true],
         'about' => ['About us', true],
-        'services' => ['Our services', true],
-        'pricing' => ['Pricing', false],
         'contact' => ['Contact us', true],
-        'testimonials' => ['Testimonials', false],
         'gallery' => ['Gallery', false],
-        'faq' => ['Frequently asked questions', false],
         'team' => ['Our team', false],
     ];
 

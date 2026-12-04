@@ -28,14 +28,10 @@ Pages visitors see (every one in both languages):
 
 | Page / section | What it shows |
 |----------------|---------------|
-| **Home** | Hero banner, about summary, services, team, testimonials, gallery, FAQ and contact call-to-action, each can be switched on or off |
+| **Home** | Hero banner, about summary, team, gallery and contact call-to-action, each can be switched on or off |
 | **About us** | The business story and team |
-| **Services** | List of services, each with its own detail page and optional price |
-| **Pricing** | Per-service prices, hidden until the owner switches them on |
 | **Gallery** | Photo gallery |
-| **Testimonials** | Customer reviews |
 | **Team** | Staff profiles with photos |
-| **FAQ** | Questions and answers |
 | **Blog** | Articles with categories, filtering and pages |
 | **Contact** | Contact form, opening hours, map link, social links |
 | **Privacy and Terms** | Legal pages |
@@ -47,11 +43,8 @@ Pages visitors see (every one in both languages):
 |------|------------------------|
 | **Settings** | Business name, logo, favicon, currency, contact details, hours, social links, in both languages |
 | **Sections** | Show or hide homepage sections and drag them into the order they prefer |
-| **Services** | Add, edit and remove services, with images and optional prices |
 | **Team** | Staff profiles and photos |
-| **Testimonials** | Customer quotes |
 | **Gallery** | Upload many photos at once |
-| **FAQs** | Questions and answers |
 | **Blog** | Rich-text editor, cover image, categories, draft or published, SEO title and description |
 | **Contact messages** | Read, review and mark messages as read |
 | **Users and roles** | Invite staff, choose exactly what each role may do |

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getList, getPosts, getSections, type Service } from '../lib/api'
+import { getList, getPosts, getSections } from '../lib/api'
 import { defaultLocale, localePath, locales } from '../lib/i18n'
 import { SECTION_PAGES } from '../lib/section-page'
 import { absolute } from '../lib/seo'
@@ -10,7 +10,6 @@ import { absolute } from '../lib/seo'
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sections = await getSections(defaultLocale)
-  const services = sections.some((s) => s.key === 'services') ? await getList<Service>(defaultLocale, 'services') : []
   const posts = await allPosts()
 
   const paths: { path: string; modified?: string }[] = [
@@ -20,7 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/contact' },
     { path: '/privacy' },
     { path: '/terms' },
-    ...services.map((s) => ({ path: `/services/${s.id}` })),
     ...posts.map((p) => ({ path: `/blog/${p.slug}`, modified: p.updated_at })),
   ]
 

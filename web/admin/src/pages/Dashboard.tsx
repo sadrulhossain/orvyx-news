@@ -9,11 +9,8 @@ const CARDS: Record<string, [string, string, string]> = {
   unread_messages: ['Unread messages', '/messages', 'mail'],
   posts: ['Posts', '/posts', 'file-text'],
   categories: ['Categories', '/categories', 'tag'],
-  services: ['Services', '/services', 'briefcase'],
-  testimonials: ['Testimonials', '/testimonials', 'message-square'],
   team: ['Team members', '/team', 'users'],
   gallery: ['Gallery items', '/gallery', 'image'],
-  faqs: ['FAQs', '/faqs', 'help-circle'],
 }
 
 export function Dashboard() {

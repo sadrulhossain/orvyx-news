@@ -23,7 +23,7 @@ Create three records pointing at the server: `example.com`, `admin.example.com`,
 ```sh
 # Docker Engine + Compose plugin: https://docs.docker.com/engine/install/
 sudo ufw allow OpenSSH && sudo ufw allow 80,443/tcp && sudo ufw enable
-git clone <your fork> /opt/site && cd /opt/site && git checkout v1.0.0
+git clone <repository url> /opt/site && cd /opt/site && git checkout v1.0.0
 ```
 
 Add 1 GB swap if the server has 1 GB of RAM. Do not publish any other port: the database must stay private.
@@ -34,13 +34,13 @@ One certificate must cover all three names (a wildcard `*.example.com` plus `exa
 
 ```sh
 sudo certbot certonly --standalone -d example.com -d admin.example.com -d api.example.com
-sudo mkdir -p /etc/gdsite/certs
-sudo ln -sf /etc/letsencrypt/live/example.com/fullchain.pem /etc/gdsite/certs/fullchain.pem
-sudo ln -sf /etc/letsencrypt/live/example.com/privkey.pem  /etc/gdsite/certs/privkey.pem
+sudo mkdir -p /etc/orvyx-news/certs
+sudo ln -sf /etc/letsencrypt/live/example.com/fullchain.pem /etc/orvyx-news/certs/fullchain.pem
+sudo ln -sf /etc/letsencrypt/live/example.com/privkey.pem  /etc/orvyx-news/certs/privkey.pem
 ```
 
 Symlinks into `/etc/letsencrypt` do not resolve inside the container, so copy the real files instead:
-`sudo cp -L /etc/letsencrypt/live/example.com/{fullchain,privkey}.pem /etc/gdsite/certs/`. Renewal (monthly cron, or a certbot deploy hook):
+`sudo cp -L /etc/letsencrypt/live/example.com/{fullchain,privkey}.pem /etc/orvyx-news/certs/`. Renewal (monthly cron, or a certbot deploy hook):
 renew, copy the files again, then `docker compose -f docker-compose.prod.yml --env-file .env.prod exec nginx nginx -s reload`.
 (Certbot's standalone mode needs port 80 free: run it before the first start, and use `--webroot` or a DNS challenge for renewals.)
 If a load balancer or CDN terminates TLS in front, mount its origin certificate here and set `TRUSTED_PROXY_CIDR` to the balancer's address range only.

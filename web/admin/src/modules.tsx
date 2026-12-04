@@ -1,7 +1,7 @@
 import type { CrudConfig } from './components/CrudPage'
 import { ToggleCell } from './components/ToggleCell'
 
-/** "faqs.view" -> row "faqs", column "view". */
+/** "team.view" -> row "team", column "view". */
 export function permissionOption(name: string) {
   const [group = name, ...action] = name.split('.')
 
@@ -22,94 +22,6 @@ const yesNo = (value: unknown) => (value ? 'Yes' : 'No')
  * Sidebar entries come from the API (/me/menus), so a module also needs its menu row seeded.
  */
 export const modules: CrudConfig[] = [
-  {
-    key: 'faqs',
-    path: '/faqs',
-    title: 'FAQs',
-    noun: 'FAQ',
-    endpoint: '/v1/faqs',
-    rowLabel: (r) => String(r.question),
-    columns: [
-      { key: 'question', header: 'Question' },
-      { key: 'sort_order', header: 'Order' },
-      { key: 'is_visible', header: 'Visible', render: (r) => yesNo(r.is_visible) },
-    ],
-    fields: [
-      { name: 'question', label: 'Question', bilingual: true, required: true },
-      { name: 'answer', label: 'Answer', type: 'textarea', bilingual: true, required: true },
-      { name: 'sort_order', label: 'Order', type: 'number', initial: 0 },
-      { name: 'is_visible', label: 'Visible', type: 'checkbox', initial: true },
-    ],
-  },
-  {
-    key: 'pricing',
-    path: '/pricing',
-    title: 'Pricing',
-    noun: 'Price',
-    endpoint: '/v1/pricing',
-    rowLabel: (r) => `${String((r.service as { title?: string } | null)?.title ?? '')} - ${String(r.name)}`,
-    columns: [
-      { key: 'service', header: 'Service', render: (r) => String((r.service as { title?: string } | null)?.title ?? '') },
-      { key: 'name', header: 'Plan' },
-      { key: 'price', header: 'Price' },
-      { key: 'is_featured', header: 'Featured', render: (r) => yesNo(r.is_featured) },
-      { key: 'is_visible', header: 'Visible', render: (r) => yesNo(r.is_visible) },
-    ],
-    fields: [
-      { name: 'service_id', label: 'Service', type: 'select', required: true, optionsFrom: { endpoint: '/v1/services', map: (s: { id: number; title: string }) => ({ value: s.id, label: s.title }) } },
-      { name: 'name', label: 'Plan name', bilingual: true, required: true },
-      { name: 'price', label: 'Price', type: 'number', required: true, hint: 'The amount only. The currency is set in Settings.' },
-      { name: 'unit', label: 'Per', bilingual: true, hint: 'For example per project or per month.' },
-      { name: 'description', label: 'Short description', type: 'textarea', bilingual: true },
-      { name: 'features', label: 'Features', type: 'textarea', bilingual: true, hint: 'One feature per line.' },
-      { name: 'is_featured', label: 'Highlight this plan', type: 'checkbox', initial: false },
-      { name: 'sort_order', label: 'Order', type: 'number', initial: 0 },
-      { name: 'is_visible', label: 'Visible', type: 'checkbox', initial: true },
-    ],
-  },
-  {
-    key: 'services',
-    image: true,
-    path: '/services',
-    title: 'Services',
-    noun: 'Service',
-    endpoint: '/v1/services',
-    rowLabel: (r) => String(r.title),
-    columns: [
-      { key: 'image', header: 'Image', render: thumb },
-      { key: 'title', header: 'Title' },
-      { key: 'sort_order', header: 'Order' },
-      { key: 'is_visible', header: 'Visible', render: (r) => yesNo(r.is_visible) },
-    ],
-    fields: [
-      { name: 'title', label: 'Title', bilingual: true, required: true },
-      { name: 'description', label: 'Description', type: 'textarea', bilingual: true },
-      { name: 'sort_order', label: 'Order', type: 'number', initial: 0 },
-      { name: 'is_visible', label: 'Visible', type: 'checkbox', initial: true },
-    ],
-  },
-  {
-    key: 'testimonials',
-    image: true,
-    path: '/testimonials',
-    title: 'Testimonials',
-    noun: 'Testimonial',
-    endpoint: '/v1/testimonials',
-    rowLabel: (r) => String(r.author_name),
-    columns: [
-      { key: 'image', header: 'Photo', render: thumb },
-      { key: 'author_name', header: 'Author' },
-      { key: 'quote', header: 'Quote' },
-      { key: 'is_visible', header: 'Visible', render: (r) => yesNo(r.is_visible) },
-    ],
-    fields: [
-      { name: 'author_name', label: 'Author', required: true },
-      { name: 'author_role', label: 'Role', bilingual: true },
-      { name: 'quote', label: 'Quote', type: 'textarea', bilingual: true, required: true },
-      { name: 'sort_order', label: 'Order', type: 'number', initial: 0 },
-      { name: 'is_visible', label: 'Visible', type: 'checkbox', initial: true },
-    ],
-  },
   {
     key: 'team',
     image: true,
@@ -248,7 +160,7 @@ export const modules: CrudConfig[] = [
     ],
   },
   {
-    // The matrix: one row per module, one column per action, built from /v1/permissions ("faqs.view" -> row faqs, column view).
+    // The matrix: one row per module, one column per action, built from /v1/permissions ("team.view" -> row team, column view).
     key: 'roles',
     path: '/roles',
     title: 'Roles',

@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import type { components } from '@gd/api-types'
+import type { components } from '@orvyx-news/api-types'
 
 export const metadata = { title: 'Portal theme' }
 
@@ -27,18 +27,20 @@ const semantic = [
 ] as const
 
 // Typed against the generated API schema: renaming a field in the API breaks this at build time.
-const faq: components['schemas']['FaqResource'] = {
+const member: components['schemas']['TeamMemberResource'] = {
   id: 1,
-  question: 'How do I get in touch?',
-  question_2nd: null,
-  answer: 'Use the contact form and we will reply within one working day.',
-  answer_2nd: null,
+  name: 'Amina Rahman',
+  role: 'Senior editor',
+  role_2nd: null,
+  bio: 'Covers the economy and the city.',
+  bio_2nd: null,
+  image: '',
   sort_order: 10,
   is_visible: true,
   updated_at: '2026-11-12T00:00:00Z',
 }
 
-/** Portal theme showcase: tokens from @gd/tokens/portal.css, airy and warm. */
+/** Portal theme showcase: tokens from @orvyx-news/tokens/portal.css, airy and warm. */
 export default function ShowcasePage() {
   // A theme preview for development; not part of the public site.
   if (process.env.NODE_ENV === 'production') notFound()
@@ -47,7 +49,7 @@ export default function ShowcasePage() {
     <main className="mx-auto max-w-4xl space-y-10 p-8">
       <header className="space-y-2">
         <h1 className="font-display text-4xl">Portal theme</h1>
-        <p className="text-ink-muted">Tokens from @gd/tokens/portal.css: warm, airy, serif headings.</p>
+        <p className="text-ink-muted">Tokens from @orvyx-news/tokens/portal.css: warm, airy, serif headings.</p>
       </header>
 
       <section className="space-y-3">
@@ -96,8 +98,8 @@ export default function ShowcasePage() {
       <section className="space-y-3">
         <h2 className="font-display text-2xl">Typed API data</h2>
         <article className="rounded-lg border border-line bg-surface p-6">
-          <h3 className="font-display text-xl">{faq.question}</h3>
-          <p className="mt-2 text-ink-muted">{faq.answer}</p>
+          <h3 className="font-display text-xl">{member.name}</h3>
+          <p className="mt-2 text-ink-muted">{member.role}: {member.bio}</p>
         </article>
       </section>
     </main>

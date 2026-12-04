@@ -2,8 +2,8 @@
 
 use App\Jobs\SendRevalidateWebhook;
 use App\Models\ContactMessage;
-use App\Models\Faq;
 use App\Models\Post;
+use App\Models\TeamMember;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
@@ -14,7 +14,7 @@ beforeEach(function () {
 
 it('posts a signed webhook with the changed tag when content is saved', function () {
     Http::fake();
-    Faq::create(['question' => 'Q', 'answer' => 'A']);
+    TeamMember::create(['name' => 'N', 'role' => 'R']);
 
     Http::assertSent(function (Request $request) {
         $timestamp = $request->header('X-Webhook-Timestamp')[0];
@@ -22,7 +22,7 @@ it('posts a signed webhook with the changed tag when content is saved', function
 
         return $request->url() === 'http://portal.test/api/revalidate'
             && $request->method() === 'POST'
-            && $request['tags'] === ['faqs']
+            && $request['tags'] === ['team_members']
             && $request->header('X-Webhook-Signature')[0] === $expected;
     });
 });
@@ -40,7 +40,7 @@ it('fires on update and delete too, tagged per table', function () {
 it('stays quiet without a URL and for non-public data', function () {
     Http::fake();
     config(['portal.revalidate_url' => null]);
-    Faq::create(['question' => 'Q', 'answer' => 'A']);
+    TeamMember::create(['name' => 'N', 'role' => 'R']);
     Http::assertNothingSent();
 
     config(['portal.revalidate_url' => 'http://portal.test/api/revalidate']);
@@ -50,16 +50,16 @@ it('stays quiet without a URL and for non-public data', function () {
 
 it('fails the job (so the queue retries) on a non-2xx answer or a missing secret', function () {
     Http::fake(['*' => Http::response('nope', 500)]);
-    expect(fn () => (new SendRevalidateWebhook(['faqs']))->handle())->toThrow(RequestException::class);
+    expect(fn () => (new SendRevalidateWebhook(['team_members']))->handle())->toThrow(RequestException::class);
 
     config(['portal.revalidate_secret' => null]);
-    expect(fn () => (new SendRevalidateWebhook(['faqs']))->handle())->toThrow(RuntimeException::class);
+    expect(fn () => (new SendRevalidateWebhook(['team_members']))->handle())->toThrow(RuntimeException::class);
 });
 
 it('retries with backoff and is unique per tag set', function () {
-    $job = new SendRevalidateWebhook(['faqs', 'posts']);
+    $job = new SendRevalidateWebhook(['team_members', 'posts']);
 
     expect($job->tries)->toBe(5)
         ->and($job->backoff)->not->toBeEmpty()
-        ->and($job->uniqueId())->toBe('faqs,posts');
+        ->and($job->uniqueId())->toBe('team_members,posts');
 });

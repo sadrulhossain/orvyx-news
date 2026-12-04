@@ -2,13 +2,13 @@
   "name": "portal",
   "private": true,
   "scripts": {
-    "dev": "next dev --hostname 0.0.0.0 --port ${PORTAL_DEV_PORT:-28300}",
+    "dev": "next dev --hostname 0.0.0.0 --port ${PORTAL_DEV_PORT:-36300}",
     "build": "next build"
   },
   "dependencies": {
-    "@gd/api-client": "workspace:*",
-    "@gd/api-types": "workspace:*",
-    "@gd/tokens": "workspace:*",
+    "@orvyx-news/api-client": "workspace:*",
+    "@orvyx-news/api-types": "workspace:*",
+    "@orvyx-news/tokens": "workspace:*",
     "next": "16.4.6",
     "react": "catalog:",
     "react-dom": "catalog:"

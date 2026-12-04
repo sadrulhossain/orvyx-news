@@ -41,13 +41,9 @@
   },
   "pages": {
     "about": "About us",
-    "services": "Services",
     "gallery": "Gallery",
-    "faq": "FAQ",
     "privacy": "Privacy policy",
-    "terms": "Terms of use",
-    "back": "Back to services",
-    "allServices": "All services"
+    "terms": "Terms of use"
   },
   "notFound": {
     "title": "Page not found",
@@ -140,12 +136,5 @@
     "errorCaptcha": "The answer was wrong or has expired. Please try the new question.",
     "errorFields": "Please check the highlighted fields.",
     "captchaLoading": "Loading the question..."
-  },
-  "pricing": {
-    "cta": "See our pricing",
-    "featured": "Most popular",
-    "empty": "Prices will be announced soon.",
-    "forService": "Pricing for this service",
-    "viewService": "View service"
   }
 }

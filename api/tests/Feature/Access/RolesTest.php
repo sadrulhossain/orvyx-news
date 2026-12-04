@@ -23,11 +23,11 @@ it('lists roles without the superadmin and lists permission names', function () 
 });
 
 it('creates a role with permissions', function () {
-    actingAsRole('manager', ['roles.create', 'faqs.view', 'faqs.update']);
+    actingAsRole('manager', ['roles.create', 'team.view', 'team.update']);
 
-    $this->postJson('/api/v1/roles', ['name' => 'editor', 'permissions' => ['faqs.view']])
+    $this->postJson('/api/v1/roles', ['name' => 'editor', 'permissions' => ['team.view']])
         ->assertCreated()
-        ->assertJsonPath('data.permissions.0', 'faqs.view');
+        ->assertJsonPath('data.permissions.0', 'team.view');
 });
 
 it('rejects a duplicate, the superadmin name and a bad name', function () {
@@ -39,22 +39,22 @@ it('rejects a duplicate, the superadmin name and a bad name', function () {
 });
 
 it('only lets a non-superadmin grant permissions they hold', function () {
-    actingAsRole('manager', ['roles.create', 'roles.update', 'faqs.view']);
+    actingAsRole('manager', ['roles.create', 'roles.update', 'team.view']);
     Permission::findOrCreate('users.delete', 'api');
     $role = Role::findOrCreate('editor', 'api');
 
     $this->postJson('/api/v1/roles', ['name' => 'x', 'permissions' => ['users.delete']])
         ->assertUnprocessable()->assertJsonStructure(['error' => ['details' => ['permissions.0']]]);
-    $this->patchJson("/api/v1/roles/{$role->id}", ['permissions' => ['faqs.view']])->assertOk();
+    $this->patchJson("/api/v1/roles/{$role->id}", ['permissions' => ['team.view']])->assertOk();
 });
 
 it('syncs permissions on update', function () {
-    actingAsRole('manager', ['roles.update', 'faqs.view', 'faqs.update']);
-    $role = Role::findOrCreate('editor', 'api')->givePermissionTo(Permission::findOrCreate('faqs.view', 'api'));
+    actingAsRole('manager', ['roles.update', 'team.view', 'team.update']);
+    $role = Role::findOrCreate('editor', 'api')->givePermissionTo(Permission::findOrCreate('team.view', 'api'));
 
-    $this->patchJson("/api/v1/roles/{$role->id}", ['permissions' => ['faqs.update']])->assertOk();
+    $this->patchJson("/api/v1/roles/{$role->id}", ['permissions' => ['team.update']])->assertOk();
 
-    expect($role->refresh()->permissions->pluck('name')->all())->toBe(['faqs.update']);
+    expect($role->refresh()->permissions->pluck('name')->all())->toBe(['team.update']);
 });
 
 it('never changes or deletes the superadmin role', function () {

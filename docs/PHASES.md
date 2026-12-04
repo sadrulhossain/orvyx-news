@@ -24,5 +24,13 @@ Tick a phase only when it is finished and committed.
 | [x] | 16 | Production and release | docker-compose.prod.yml (portal Node server, admin static via nginx, TLS from mounted certs, no dev ports/Mailpit, private DB, restart + healthchecks), backup/restore scripts, README, DEPLOY, CUSTOMIZE, UPGRADE, CHANGELOG, tag v1.0.0 |
 | [x] | 17 | Polish and theming | admin splash, collapsible nested sidebar menu, logo + favicon upload (settings, admin, portal), manual `Site*Seeder` sample data, portal redesign, mobile-friendly admin and portal |
 
-<!-- TODO: the phase table was not included in the Phase 0 brief ("[paste the table below]").
-     Paste phases 1..N here, one row each, with a [ ] checkbox. -->
+## News portal phases (NP)
+
+| Done | # | Phase | Scope / files |
+|------|---|-------|---------------|
+| [x] | NP0 | Fork and rename | identity sweep (names, scope, database, images, ports 36xxx), trim pricing, services, testimonials and FAQ (docs/TRIM.md), base commit in docs/DECISIONS.md |
+| [ ] | NP1 | Articles and taxonomy API | articles (status, scheduling, featured, breaking, view count, SEO, both languages), nested categories, tags, author profiles, revisions, public endpoints incl. full-text search, demo seeders, feature tests |
+| [ ] | NP2 | Newsroom admin | article list with filters and bulk status, editor (rich text, image upload, tags, SEO, scheduling, revision history), categories, tags, authors, roles writer / editor / admin, homepage slots manager |
+| [ ] | NP3 | Reader portal | homepage, category, article, tag, author and search pages in both languages, NewsArticle structured data, sitemap, Open Graph, scheduled articles hidden until their time |
+| [ ] | NP4 | Audience features | RSS feeds, newsletter signup + CSV export, most-read widget, moderated comments, advertisement slots, 404 with latest stories |
+| [ ] | NP5 | Hardening and demo data | endpoint security review, `make demo` / `make demo-reset`, indexes and N+1 check, backup and restore test, public page SEO, final identity check, README |
