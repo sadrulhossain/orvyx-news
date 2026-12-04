@@ -7,7 +7,7 @@ import { Icon } from '../components/Icon'
 /** Dashboard card order: key => [label, admin path, icon]. The API only returns counts the user may see. */
 const CARDS: Record<string, [string, string, string]> = {
   unread_messages: ['Unread messages', '/messages', 'mail'],
-  posts: ['Posts', '/posts', 'file-text'],
+  articles: ['Articles', '/articles', 'file-text'],
   categories: ['Categories', '/categories', 'tag'],
   team: ['Team members', '/team', 'users'],
   gallery: ['Gallery items', '/gallery', 'image'],

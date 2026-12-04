@@ -66,12 +66,13 @@ export const modules: CrudConfig[] = [
     ],
   },
   {
-    // Draft/published is the API's `status`; leave "Publish at" empty to publish immediately.
-    key: 'posts',
-    path: '/posts',
-    title: 'Posts',
-    noun: 'Post',
-    endpoint: '/v1/posts',
+    // The API's `status` is draft, in_review, published or scheduled. A future "Publish at" schedules the article;
+    // "published" with no time publishes now. NP2 replaces this screen with the newsroom editor.
+    key: 'articles',
+    path: '/articles',
+    title: 'Articles',
+    noun: 'Article',
+    endpoint: '/v1/articles',
     image: true,
     rowLabel: (r) => String(r.title),
     columns: [
@@ -79,15 +80,31 @@ export const modules: CrudConfig[] = [
       { key: 'title', header: 'Title' },
       { key: 'category', header: 'Category', render: (r) => String((r.category as { name?: string } | null)?.name ?? '') },
       { key: 'status', header: 'Status' },
+      { key: 'view_count', header: 'Views' },
     ],
     fields: [
       { name: 'title', label: 'Title', bilingual: true, required: true },
-      { name: 'slug', label: 'Slug', required: true, hint: 'Lowercase letters, numbers and dashes. Used in the post URL.' },
+      { name: 'slug', label: 'Slug', required: true, hint: 'Lowercase letters, numbers and dashes. Used in the article URL.' },
       { name: 'category_id', label: 'Category', type: 'select', optionsFrom: { endpoint: '/v1/categories', map: (c: { id: number; name: string }) => ({ value: c.id, label: c.name }) } },
-      { name: 'status', label: 'Status', type: 'select', initial: 'draft', options: [{ value: 'draft', label: 'Draft' }, { value: 'published', label: 'Published' }] },
-      { name: 'published_at', label: 'Publish at', type: 'datetime', hint: 'Pick a date and time. Empty publishes immediately.' },
-      { name: 'excerpt', label: 'Excerpt', type: 'textarea', bilingual: true },
+      { name: 'author_id', label: 'Author', type: 'select', optionsFrom: { endpoint: '/v1/authors', map: (a: { id: number; name: string }) => ({ value: a.id, label: a.name }) } },
+      {
+        name: 'status',
+        label: 'Status',
+        type: 'select',
+        initial: 'draft',
+        options: [
+          { value: 'draft', label: 'Draft' },
+          { value: 'in_review', label: 'In review' },
+          { value: 'published', label: 'Published' },
+          { value: 'scheduled', label: 'Scheduled' },
+        ],
+      },
+      { name: 'published_at', label: 'Publish at', type: 'datetime', hint: 'Pick a date and time. Empty publishes immediately; a future time schedules it.' },
+      { name: 'summary', label: 'Summary', type: 'textarea', bilingual: true },
       { name: 'body', label: 'Body', type: 'richtext', bilingual: true },
+      { name: 'image_caption', label: 'Cover caption', bilingual: true },
+      { name: 'is_featured', label: 'Featured', type: 'checkbox', initial: false },
+      { name: 'is_breaking', label: 'Breaking', type: 'checkbox', initial: false },
       { name: 'seo_title', label: 'SEO title', bilingual: true, hint: 'Up to 70 characters. Falls back to the title.' },
       { name: 'seo_description', label: 'SEO description', type: 'textarea', bilingual: true, hint: 'Up to 320 characters; about 155 shows fully in search results.' },
     ],
@@ -107,6 +124,7 @@ export const modules: CrudConfig[] = [
     fields: [
       { name: 'name', label: 'Name', bilingual: true, required: true },
       { name: 'slug', label: 'Slug', required: true, hint: 'Lowercase letters, numbers and dashes.' },
+      { name: 'parent_id', label: 'Parent category', type: 'select', optionsFrom: { endpoint: '/v1/categories', map: (c: { id: number; name: string }) => ({ value: c.id, label: c.name }) }, hint: 'Leave empty for a top-level category.' },
       { name: 'sort_order', label: 'Order', type: 'number', initial: 0 },
     ],
   },

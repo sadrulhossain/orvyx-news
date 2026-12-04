@@ -4,6 +4,275 @@
  */
 
 export interface paths {
+    "/v1/public/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List articles (public)
+         * @description Latest first, 12 per page. Filters: `category` (slug, includes its sub-categories), `tag` (slug), `author` (slug),
+         *     `featured=1`, `breaking=1`. Only published articles whose time has come. No authentication.
+         */
+        get: operations["article.publicIndex"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/articles/popular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Most read articles (public)
+         * @description By view count. `limit` 1 to 50 (default 10); `days` limits it to articles published in the last N days.
+         */
+        get: operations["article.publicPopular"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/articles/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search articles (public)
+         * @description `q` (2 to 100 characters) is matched against title, summary and body in both languages with the database's
+         *     full-text index, plus a plain substring match on titles. 12 per page.
+         */
+        get: operations["article.publicSearch"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/articles/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Show a published article by slug (public)
+         * @description Counts one view and includes up to 4 related articles (same tags or category).
+         */
+        get: operations["article.publicShow"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List articles
+         * @description Every article including drafts, newest first, 20 per page. Filters: `status`, `category_id`, `author_id`, `q` (title contains).
+         */
+        get: operations["articles.index"];
+        put?: never;
+        /**
+         * Create an article
+         * @description `body` is rich-text HTML and is sanitised server-side; disallowed tags, attributes and URL schemes are removed.
+         *     `tag_ids` sets the tags.
+         */
+        post: operations["articles.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/articles/{article}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show an article */
+        get: operations["articles.show"];
+        /**
+         * Update an article
+         * @description Each change to the title or body keeps the previous text as a revision.
+         */
+        put: operations["articles.update"];
+        post?: never;
+        /** Delete an article */
+        delete: operations["articles.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/articles/{article}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List an article's revisions
+         * @description Previous titles and bodies, newest first.
+         */
+        get: operations["article.revisions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/articles/{article}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload an article image
+         * @description Multipart field `image` (jpeg, png or webp). Replaces the current image;
+         *     WebP variants are generated in the background.
+         */
+        post: operations["articleImage.store"];
+        /** Remove the article image */
+        delete: operations["articleImage.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/authors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List authors (public)
+         * @description Authors with at least one published article, by name. No authentication.
+         */
+        get: operations["author.publicIndex"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/authors/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show an author by slug (public) */
+        get: operations["author.publicShow"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/authors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List authors */
+        get: operations["authors.index"];
+        put?: never;
+        /** Create an author */
+        post: operations["authors.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/authors/{author}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show an author */
+        get: operations["authors.show"];
+        /** Update an author */
+        put: operations["authors.update"];
+        post?: never;
+        /**
+         * Delete an author
+         * @description Their articles are kept without a byline.
+         */
+        delete: operations["authors.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/authors/{author}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload an author photo
+         * @description Multipart field `image` (jpeg, png or webp). Replaces the current photo.
+         */
+        post: operations["authorImage.store"];
+        /** Remove the author photo */
+        delete: operations["authorImage.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/categories": {
         parameters: {
             query?: never;
@@ -12,7 +281,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * List blog categories (public)
+         * List categories (public)
          * @description Ordered by `sort_order`. No authentication.
          */
         get: operations["category.publicIndex"];
@@ -31,10 +300,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List blog categories */
+        /** List categories */
         get: operations["categories.index"];
         put?: never;
-        /** Create a blog category */
+        /** Create a category */
         post: operations["categories.store"];
         delete?: never;
         options?: never;
@@ -49,14 +318,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Show a blog category */
+        /** Show a category */
         get: operations["categories.show"];
-        /** Update a blog category */
+        /** Update a category */
         put: operations["categories.update"];
         post?: never;
         /**
-         * Delete a blog category
-         * @description Its posts are kept and become uncategorised.
+         * Delete a category
+         * @description Its articles are kept and become uncategorised; its sub-categories move to the top level.
          */
         delete: operations["categories.destroy"];
         options?: never;
@@ -452,108 +721,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/public/posts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List published posts (public)
-         * @description Newest first, 12 per page. Filter with `?category=<slug>`. No authentication.
-         */
-        get: operations["post.publicIndex"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/public/posts/{slug}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Show a published post by slug (public) */
-        get: operations["post.publicShow"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/posts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List posts
-         * @description All posts including drafts, newest first, 20 per page.
-         */
-        get: operations["posts.index"];
-        put?: never;
-        /**
-         * Create a post
-         * @description `body` is rich-text HTML and is sanitised server-side; disallowed tags, attributes and URL schemes are removed.
-         */
-        post: operations["posts.store"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/posts/{post}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Show a post */
-        get: operations["posts.show"];
-        /** Update a post */
-        put: operations["posts.update"];
-        post?: never;
-        /** Delete a post */
-        delete: operations["posts.destroy"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/posts/{post}/image": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Upload a post image
-         * @description Multipart field `image` (jpeg, png or webp). Replaces the current image;
-         *     WebP variants are generated in the background.
-         */
-        post: operations["postImage.store"];
-        /** Remove the post image */
-        delete: operations["postImage.destroy"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/roles": {
         parameters: {
             query?: never;
@@ -876,6 +1043,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List tags (public)
+         * @description Only tags with at least one published article, by name. No authentication.
+         */
+        get: operations["tag.publicIndex"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List tags */
+        get: operations["tags.index"];
+        put?: never;
+        /** Create a tag */
+        post: operations["tags.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/tags/{tag}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show a tag */
+        get: operations["tags.show"];
+        /** Update a tag */
+        put: operations["tags.update"];
+        post?: never;
+        /**
+         * Delete a tag
+         * @description It is removed from every article that carried it.
+         */
+        delete: operations["tags.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/team": {
         parameters: {
             query?: never;
@@ -1008,12 +1235,109 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ArticleResource */
+        ArticleResource: {
+            id: number;
+            category_id: number | null;
+            category?: components["schemas"]["CategoryResource"] | null;
+            author_id: number | null;
+            author?: components["schemas"]["AuthorResource"] | null;
+            tags?: components["schemas"]["TagResource"][];
+            title: string;
+            title_2nd: string | null;
+            slug: string;
+            summary: string | null;
+            summary_2nd: string | null;
+            image: string;
+            image_caption: string | null;
+            image_caption_2nd: string | null;
+            /** @enum {string} */
+            status: "draft" | "in_review" | "published" | "scheduled";
+            /** Format: date-time */
+            published_at: string | null;
+            is_featured: boolean;
+            is_breaking: boolean;
+            view_count: number;
+            /** Format: date-time */
+            updated_at: string | null;
+            body: string | null;
+            body_2nd: string | null;
+            seo_title: string | null;
+            seo_title_2nd: string | null;
+            seo_description: string | null;
+            seo_description_2nd: string | null;
+            related?: components["schemas"]["ArticleSummaryResource"][];
+        };
+        /** ArticleRevisionResource */
+        ArticleRevisionResource: {
+            id: number;
+            article_id: number;
+            user?: {
+                id: number;
+                name: string;
+            } | null;
+            title: string;
+            title_2nd: string | null;
+            body: string | null;
+            body_2nd: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        /**
+         * ArticleStatus
+         * @description Editorial state of an article. `scheduled` goes live by itself once its `published_at` has passed.
+         * @enum {string}
+         */
+        ArticleStatus: "draft" | "in_review" | "published" | "scheduled";
+        /** ArticleSummaryResource */
+        ArticleSummaryResource: {
+            id: number;
+            category_id: number | null;
+            category?: components["schemas"]["CategoryResource"] | null;
+            author_id: number | null;
+            author?: components["schemas"]["AuthorResource"] | null;
+            tags?: components["schemas"]["TagResource"][];
+            title: string;
+            title_2nd: string | null;
+            slug: string;
+            summary: string | null;
+            summary_2nd: string | null;
+            image: string;
+            image_caption: string | null;
+            image_caption_2nd: string | null;
+            /** @enum {string} */
+            status: "draft" | "in_review" | "published" | "scheduled";
+            /** Format: date-time */
+            published_at: string | null;
+            is_featured: boolean;
+            is_breaking: boolean;
+            view_count: number;
+            /** Format: date-time */
+            updated_at: string | null;
+        };
+        /** AuthorResource */
+        AuthorResource: {
+            id: number;
+            /** @description The login behind a profile is private: only signed-in staff see it. */
+            user_id?: number | null;
+            name: string;
+            name_2nd: string | null;
+            slug: string;
+            title: string | null;
+            title_2nd: string | null;
+            bio: string | null;
+            bio_2nd: string | null;
+            image: string;
+            /** Format: date-time */
+            updated_at: string | null;
+        };
         /** CategoryResource */
         CategoryResource: {
             id: number;
             name: string;
             name_2nd: string | null;
             slug: string;
+            parent_id: number | null;
             sort_order: number;
             /** Format: date-time */
             updated_at: string | null;
@@ -1055,31 +1379,6 @@ export interface components {
             path: string | null;
             permission_name: string | null;
             sort: number;
-        };
-        /** PostResource */
-        PostResource: {
-            id: number;
-            category_id: number | null;
-            category?: components["schemas"]["CategoryResource"] | null;
-            title: string;
-            title_2nd: string | null;
-            slug: string;
-            excerpt: string | null;
-            excerpt_2nd: string | null;
-            body: string | null;
-            body_2nd: string | null;
-            seo_title: string | null;
-            seo_title_2nd: string | null;
-            seo_description: string | null;
-            seo_description_2nd: string | null;
-            image: string;
-            is_published: boolean;
-            /** @enum {string} */
-            status: "published" | "draft";
-            /** Format: date-time */
-            published_at: string | null;
-            /** Format: date-time */
-            updated_at: string | null;
         };
         /** ReorderMenusRequest */
         ReorderMenusRequest: {
@@ -1128,12 +1427,64 @@ export interface components {
             /** Format: date-time */
             updated_at: string | null;
         };
+        /** StoreArticleImageRequest */
+        StoreArticleImageRequest: {
+            /**
+             * Format: binary
+             * @description Maximum file size: 5120 kilobytes.
+             */
+            image: string;
+        };
+        /** StoreArticleRequest */
+        StoreArticleRequest: {
+            title: string;
+            summary?: string | null;
+            body?: string | null;
+            image_caption?: string | null;
+            seo_title?: string | null;
+            seo_description?: string | null;
+            title_2nd?: string | null;
+            summary_2nd?: string | null;
+            body_2nd?: string | null;
+            image_caption_2nd?: string | null;
+            seo_title_2nd?: string | null;
+            seo_description_2nd?: string | null;
+            slug: string;
+            category_id?: number | null;
+            author_id?: number | null;
+            status?: components["schemas"]["ArticleStatus"];
+            /** Format: date-time */
+            published_at?: string | null;
+            is_featured?: boolean;
+            is_breaking?: boolean;
+            tag_ids?: number[];
+        };
+        /** StoreAuthorImageRequest */
+        StoreAuthorImageRequest: {
+            /**
+             * Format: binary
+             * @description Maximum file size: 5120 kilobytes.
+             */
+            image: string;
+        };
+        /** StoreAuthorRequest */
+        StoreAuthorRequest: {
+            name: string;
+            title?: string | null;
+            bio?: string | null;
+            name_2nd?: string | null;
+            title_2nd?: string | null;
+            bio_2nd?: string | null;
+            slug: string;
+            user_id?: number | null;
+        };
         /** StoreCategoryRequest */
         StoreCategoryRequest: {
             name: string;
             name_2nd?: string | null;
             slug: string;
             sort_order?: number;
+            parent_id?: number | null;
         };
         /**
          * StoreContactMessageRequest
@@ -1167,34 +1518,6 @@ export interface components {
             sort_order?: number;
             is_visible?: boolean;
         };
-        /** StorePostImageRequest */
-        StorePostImageRequest: {
-            /**
-             * Format: binary
-             * @description Maximum file size: 5120 kilobytes.
-             */
-            image: string;
-        };
-        /** StorePostRequest */
-        StorePostRequest: {
-            title: string;
-            excerpt?: string | null;
-            seo_title?: string | null;
-            seo_description?: string | null;
-            body?: string | null;
-            title_2nd?: string | null;
-            excerpt_2nd?: string | null;
-            seo_title_2nd?: string | null;
-            seo_description_2nd?: string | null;
-            body_2nd?: string | null;
-            slug: string;
-            category_id?: number | null;
-            is_published?: boolean;
-            /** @enum {string} */
-            status?: "draft" | "published";
-            /** Format: date-time */
-            published_at?: string | null;
-        };
         /** StoreRoleRequest */
         StoreRoleRequest: {
             name: string;
@@ -1227,6 +1550,12 @@ export interface components {
              */
             image: string;
         };
+        /** StoreTagRequest */
+        StoreTagRequest: {
+            name: string;
+            name_2nd?: string | null;
+            slug: string;
+        };
         /** StoreTeamMemberImageRequest */
         StoreTeamMemberImageRequest: {
             /**
@@ -1253,6 +1582,15 @@ export interface components {
             password: string;
             roles?: string[];
         };
+        /** TagResource */
+        TagResource: {
+            id: number;
+            name: string;
+            name_2nd: string | null;
+            slug: string;
+            /** Format: date-time */
+            updated_at: string | null;
+        };
         /** TeamMemberResource */
         TeamMemberResource: {
             id: number;
@@ -1267,12 +1605,48 @@ export interface components {
             /** Format: date-time */
             updated_at: string | null;
         };
+        /** UpdateArticleRequest */
+        UpdateArticleRequest: {
+            title?: string;
+            summary?: string | null;
+            body?: string | null;
+            image_caption?: string | null;
+            seo_title?: string | null;
+            seo_description?: string | null;
+            title_2nd?: string | null;
+            summary_2nd?: string | null;
+            body_2nd?: string | null;
+            image_caption_2nd?: string | null;
+            seo_title_2nd?: string | null;
+            seo_description_2nd?: string | null;
+            slug?: string;
+            category_id?: number | null;
+            author_id?: number | null;
+            status?: components["schemas"]["ArticleStatus"];
+            /** Format: date-time */
+            published_at?: string | null;
+            is_featured?: boolean;
+            is_breaking?: boolean;
+            tag_ids?: number[];
+        };
+        /** UpdateAuthorRequest */
+        UpdateAuthorRequest: {
+            name?: string;
+            title?: string | null;
+            bio?: string | null;
+            name_2nd?: string | null;
+            title_2nd?: string | null;
+            bio_2nd?: string | null;
+            slug?: string;
+            user_id?: number | null;
+        };
         /** UpdateCategoryRequest */
         UpdateCategoryRequest: {
             name?: string;
             name_2nd?: string | null;
             slug?: string;
             sort_order?: number;
+            parent_id?: number | null;
         };
         /** UpdateGalleryItemRequest */
         UpdateGalleryItemRequest: {
@@ -1287,26 +1661,6 @@ export interface components {
         UpdateMenuRequest: {
             title?: string;
             icon?: string | null;
-        };
-        /** UpdatePostRequest */
-        UpdatePostRequest: {
-            title?: string;
-            excerpt?: string | null;
-            seo_title?: string | null;
-            seo_description?: string | null;
-            body?: string | null;
-            title_2nd?: string | null;
-            excerpt_2nd?: string | null;
-            seo_title_2nd?: string | null;
-            seo_description_2nd?: string | null;
-            body_2nd?: string | null;
-            slug?: string;
-            category_id?: number | null;
-            is_published?: boolean;
-            /** @enum {string} */
-            status?: "draft" | "published";
-            /** Format: date-time */
-            published_at?: string | null;
         };
         /** UpdateProfileRequest */
         UpdateProfileRequest: {
@@ -1371,6 +1725,12 @@ export interface components {
                 whatsapp?: string | null;
             };
         };
+        /** UpdateTagRequest */
+        UpdateTagRequest: {
+            name?: string;
+            name_2nd?: string | null;
+            slug?: string;
+        };
         /** UpdateTeamMemberRequest */
         UpdateTeamMemberRequest: {
             role?: string;
@@ -1402,18 +1762,6 @@ export interface components {
         };
     };
     responses: {
-        /** @description Not found */
-        ModelNotFoundException: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                "application/json": {
-                    /** @description Error overview. */
-                    message: string;
-                };
-            };
-        };
         /** @description Validation error */
         ValidationException: {
             headers: {
@@ -1454,6 +1802,18 @@ export interface components {
                 };
             };
         };
+        /** @description Not found */
+        ModelNotFoundException: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": {
+                    /** @description Error overview. */
+                    message: string;
+                };
+            };
+        };
     };
     parameters: never;
     requestBodies: never;
@@ -1462,6 +1822,663 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    "article.publicIndex": {
+        parameters: {
+            query?: {
+                category?: string;
+                tag?: string;
+                author?: string;
+                featured?: boolean;
+                breaking?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `ArticleSummaryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["ArticleSummaryResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "article.publicPopular": {
+        parameters: {
+            query?: {
+                limit?: number;
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `ArticleSummaryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["ArticleSummaryResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "article.publicSearch": {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `ArticleSummaryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["ArticleSummaryResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "article.publicShow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ArticleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ArticleResource"] & Record<string, never>;
+                    };
+                };
+            };
+        };
+    };
+    "articles.index": {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["ArticleStatus"];
+                category_id?: number;
+                author_id?: number;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `ArticleSummaryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["ArticleSummaryResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "articles.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreArticleRequest"];
+            };
+        };
+        responses: {
+            /** @description `ArticleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ArticleResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "articles.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The article ID */
+                article: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ArticleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ArticleResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "articles.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The article ID */
+                article: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateArticleRequest"];
+            };
+        };
+        responses: {
+            /** @description `ArticleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ArticleResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "articles.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The article ID */
+                article: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "article.revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The article ID */
+                article: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `ArticleRevisionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["ArticleRevisionResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "articleImage.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The article ID */
+                article: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["StoreArticleImageRequest"];
+            };
+        };
+        responses: {
+            /** @description `ArticleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ArticleResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "articleImage.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The article ID */
+                article: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ArticleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ArticleResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "author.publicIndex": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `AuthorResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuthorResource"][];
+                    };
+                };
+            };
+        };
+    };
+    "author.publicShow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `AuthorResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuthorResource"];
+                    };
+                };
+            };
+        };
+    };
+    "authors.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `AuthorResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuthorResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "authors.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreAuthorRequest"];
+            };
+        };
+        responses: {
+            /** @description `AuthorResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuthorResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "authors.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The author ID */
+                author: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `AuthorResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuthorResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "authors.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The author ID */
+                author: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateAuthorRequest"];
+            };
+        };
+        responses: {
+            /** @description `AuthorResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuthorResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "authors.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The author ID */
+                author: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "authorImage.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The author ID */
+                author: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["StoreAuthorImageRequest"];
+            };
+        };
+        responses: {
+            /** @description `AuthorResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuthorResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "authorImage.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The author ID */
+                author: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `AuthorResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuthorResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
     "category.publicIndex": {
         parameters: {
             query?: never;
@@ -2308,303 +3325,6 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "post.publicIndex": {
-        parameters: {
-            query?: {
-                category?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Paginated set of `PostResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: (components["schemas"]["PostResource"] & Record<string, never>)[];
-                        links: {
-                            first: string | null;
-                            last: string | null;
-                            prev: string | null;
-                            next: string | null;
-                        };
-                        meta: {
-                            current_page: number;
-                            from: number | null;
-                            last_page: number;
-                            /** @description Generated paginator links. */
-                            links: {
-                                url: string | null;
-                                label: string;
-                                active: boolean;
-                            }[];
-                            /** @description Base path for paginator generated URLs. */
-                            path: string | null;
-                            /** @description Number of items shown per page. */
-                            per_page: number;
-                            /** @description Number of the last item in the slice. */
-                            to: number | null;
-                            /** @description Total number of items being paginated. */
-                            total: number;
-                        };
-                    };
-                };
-            };
-        };
-    };
-    "post.publicShow": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                slug: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description `PostResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["PostResource"] & Record<string, never>;
-                    };
-                };
-            };
-        };
-    };
-    "posts.index": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Paginated set of `PostResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: (components["schemas"]["PostResource"] & Record<string, never>)[];
-                        links: {
-                            first: string | null;
-                            last: string | null;
-                            prev: string | null;
-                            next: string | null;
-                        };
-                        meta: {
-                            current_page: number;
-                            from: number | null;
-                            last_page: number;
-                            /** @description Generated paginator links. */
-                            links: {
-                                url: string | null;
-                                label: string;
-                                active: boolean;
-                            }[];
-                            /** @description Base path for paginator generated URLs. */
-                            path: string | null;
-                            /** @description Number of items shown per page. */
-                            per_page: number;
-                            /** @description Number of the last item in the slice. */
-                            to: number | null;
-                            /** @description Total number of items being paginated. */
-                            total: number;
-                        };
-                    };
-                };
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-        };
-    };
-    "posts.store": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["StorePostRequest"];
-            };
-        };
-        responses: {
-            /** @description `PostResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["PostResource"] & Record<string, never>;
-                    };
-                };
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-            422: components["responses"]["ValidationException"];
-        };
-    };
-    "posts.show": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description The post ID */
-                post: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description `PostResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["PostResource"] & Record<string, never>;
-                    };
-                };
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-            404: components["responses"]["ModelNotFoundException"];
-        };
-    };
-    "posts.update": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description The post ID */
-                post: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["UpdatePostRequest"];
-            };
-        };
-        responses: {
-            /** @description `PostResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["PostResource"] & Record<string, never>;
-                    };
-                };
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-            404: components["responses"]["ModelNotFoundException"];
-            422: components["responses"]["ValidationException"];
-        };
-    };
-    "posts.destroy": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description The post ID */
-                post: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-            404: components["responses"]["ModelNotFoundException"];
-        };
-    };
-    "postImage.store": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description The post ID */
-                post: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": components["schemas"]["StorePostImageRequest"];
-            };
-        };
-        responses: {
-            /** @description `PostResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["PostResource"];
-                    };
-                };
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-            404: components["responses"]["ModelNotFoundException"];
-            422: components["responses"]["ValidationException"];
-        };
-    };
-    "postImage.destroy": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description The post ID */
-                post: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description `PostResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["PostResource"];
-                    };
-                };
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-            404: components["responses"]["ModelNotFoundException"];
-        };
-    };
     "roles.index": {
         parameters: {
             query?: never;
@@ -3332,6 +4052,166 @@ export interface operations {
             };
             401: components["responses"]["AuthenticationException"];
             403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "tag.publicIndex": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `TagResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TagResource"][];
+                    };
+                };
+            };
+        };
+    };
+    "tags.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `TagResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TagResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "tags.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreTagRequest"];
+            };
+        };
+        responses: {
+            /** @description `TagResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TagResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "tags.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The tag ID */
+                tag: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `TagResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TagResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "tags.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The tag ID */
+                tag: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateTagRequest"];
+            };
+        };
+        responses: {
+            /** @description `TagResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TagResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "tags.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The tag ID */
+                tag: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
         };
     };
     "teamMember.publicIndex": {

@@ -5,7 +5,7 @@ const MAX_AGE_SECONDS = 300
 
 /**
  * Receives the API's signed content-change webhook: headers `X-Webhook-Timestamp` and `X-Webhook-Signature: sha256=<hmac>`
- * where hmac = HMAC-SHA256(PORTAL_REVALIDATE_SECRET, "<timestamp>.<raw body>"), body `{"tags":["posts", ...]}`.
+ * where hmac = HMAC-SHA256(PORTAL_REVALIDATE_SECRET, "<timestamp>.<raw body>"), body `{"tags":["articles", ...]}`.
  * Tags are the API table names the portal's fetches are tagged with (see lib/api.ts).
  */
 export async function POST(request: Request) {

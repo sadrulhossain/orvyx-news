@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\Article;
 use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\GalleryItem;
-use App\Models\Post;
 use App\Models\TeamMember;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -16,7 +16,7 @@ class DashboardController extends Controller
 {
     /** Counted models. The key is the response key and the permission prefix (`<key>.view`). */
     private const COUNTED = [
-        'posts' => Post::class,
+        'articles' => Article::class,
         'categories' => Category::class,
         'team' => TeamMember::class,
         'gallery' => GalleryItem::class,

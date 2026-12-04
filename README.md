@@ -1,7 +1,7 @@
 # orvyx-news
 
 A bilingual news website you can run on one VPS (work in progress, see docs/PHASES.md): a public portal (Next.js) in two languages, an admin app (React) to edit everything,
-and a Laravel API behind both. Content: hero, about us, sections, team, gallery, blog (articles from phase NP1), contact inbox, settings (logo, favicon, currency, social links), users and roles.
+and a Laravel API behind both. Content: hero, about us, sections, team, gallery, news articles with categories, tags and authors, contact inbox, settings (logo, favicon, currency, social links), users and roles.
 
 | Part | Where | Stack |
 |------|-------|-------|

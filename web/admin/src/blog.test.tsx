@@ -6,37 +6,37 @@ import { checkPasswordChange } from './lib/profile'
 import { modules } from './modules'
 
 afterEach(cleanup)
-const posts = modules.find((m) => m.key === 'posts')!
+const articles = modules.find((m) => m.key === 'articles')!
 const categories = modules.find((m) => m.key === 'categories')!
 
-describe('posts config', () => {
-  it('is a CrudPage module on /v1/posts with a cover image', () => {
-    expect(posts).toMatchObject({ path: '/posts', endpoint: '/v1/posts', image: true })
-    expect(posts.fields.map((f) => f.name)).not.toContain('image')
+describe('articles config', () => {
+  it('is a CrudPage module on /v1/articles with a cover image', () => {
+    expect(articles).toMatchObject({ path: '/articles', endpoint: '/v1/articles', image: true })
+    expect(articles.fields.map((f) => f.name)).not.toContain('image')
   })
 
   it('has a bilingual rich-text body and bilingual SEO fields', () => {
-    const body = posts.fields.find((f) => f.name === 'body')!
+    const body = articles.fields.find((f) => f.name === 'body')!
     expect(body).toMatchObject({ type: 'richtext', bilingual: true })
-    expect(posts.fields.filter((f) => f.name.startsWith('seo_')).every((f) => f.bilingual)).toBe(true)
-    expect(posts.fields.filter((f) => f.name.startsWith('seo_')).map((f) => f.name)).toEqual(['seo_title', 'seo_description'])
+    expect(articles.fields.filter((f) => f.name.startsWith('seo_')).every((f) => f.bilingual)).toBe(true)
+    expect(articles.fields.filter((f) => f.name.startsWith('seo_')).map((f) => f.name)).toEqual(['seo_title', 'seo_description'])
   })
 
-  it('status is a draft/published select that starts as draft', () => {
-    const status = posts.fields.find((f) => f.name === 'status')!
+  it('status is a four-state select that starts as draft', () => {
+    const status = articles.fields.find((f) => f.name === 'status')!
     expect(status.type).toBe('select')
-    expect(status.options?.map((o) => o.value)).toEqual(['draft', 'published'])
-    expect(blank(posts.fields)).toMatchObject({ status: 'draft', body: '', body_2nd: '' })
+    expect(status.options?.map((o) => o.value)).toEqual(['draft', 'in_review', 'published', 'scheduled'])
+    expect(blank(articles.fields)).toMatchObject({ status: 'draft', body: '', body_2nd: '' })
   })
 
   it('category options come from /v1/categories', () => {
-    const field = posts.fields.find((f) => f.name === 'category_id')!
+    const field = articles.fields.find((f) => f.name === 'category_id')!
     expect(field.optionsFrom?.endpoint).toBe(categories.endpoint)
     expect(field.optionsFrom?.map({ id: 3, name: 'News' } as never)).toEqual({ value: 3, label: 'News' })
   })
 
   it('payload sends blanks as null and keeps both languages', () => {
-    const body = payload(posts.fields, { title: 'T', title_2nd: '', slug: 's', status: 'published', category_id: '', published_at: '', body: '<p>x</p>', body_2nd: '' })
+    const body = payload(articles.fields, { title: 'T', title_2nd: '', slug: 's', status: 'published', category_id: '', published_at: '', body: '<p>x</p>', body_2nd: '' })
     expect(body).toMatchObject({ title: 'T', title_2nd: null, status: 'published', category_id: null, published_at: null, body: '<p>x</p>', body_2nd: null })
   })
 })

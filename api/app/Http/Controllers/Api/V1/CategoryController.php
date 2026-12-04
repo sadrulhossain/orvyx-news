@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Gate;
 class CategoryController extends Controller
 {
     /**
-     * List blog categories (public)
+     * List categories (public)
      *
      * Ordered by `sort_order`. No authentication.
      */
@@ -23,7 +23,7 @@ class CategoryController extends Controller
         return CategoryResource::collection(Category::query()->orderBy('sort_order')->orderBy('id')->get());
     }
 
-    /** List blog categories */
+    /** List categories */
     public function index(): AnonymousResourceCollection
     {
         Gate::authorize('viewAny', Category::class);
@@ -31,7 +31,7 @@ class CategoryController extends Controller
         return CategoryResource::collection(Category::query()->orderBy('sort_order')->orderBy('id')->get());
     }
 
-    /** Show a blog category */
+    /** Show a category */
     public function show(Category $category): CategoryResource
     {
         Gate::authorize('view', $category);
@@ -39,14 +39,14 @@ class CategoryController extends Controller
         return new CategoryResource($category);
     }
 
-    /** Create a blog category */
+    /** Create a category */
     public function store(StoreCategoryRequest $request): CategoryResource
     {
         // refresh(): load the DB defaults (sort_order) omitted from the request.
         return new CategoryResource(Category::query()->create($request->validated())->refresh());
     }
 
-    /** Update a blog category */
+    /** Update a category */
     public function update(UpdateCategoryRequest $request, Category $category): CategoryResource
     {
         $category->update($request->validated());
@@ -55,9 +55,9 @@ class CategoryController extends Controller
     }
 
     /**
-     * Delete a blog category
+     * Delete a category
      *
-     * Its posts are kept and become uncategorised.
+     * Its articles are kept and become uncategorised; its sub-categories move to the top level.
      */
     public function destroy(Category $category): Response
     {

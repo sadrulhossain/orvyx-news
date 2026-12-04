@@ -29,7 +29,7 @@ Tick a phase only when it is finished and committed.
 | Done | # | Phase | Scope / files |
 |------|---|-------|---------------|
 | [x] | NP0 | Fork and rename | identity sweep (names, scope, database, images, ports 36xxx), trim pricing, services, testimonials and FAQ (docs/TRIM.md), base commit in docs/DECISIONS.md |
-| [ ] | NP1 | Articles and taxonomy API | articles (status, scheduling, featured, breaking, view count, SEO, both languages), nested categories, tags, author profiles, revisions, public endpoints incl. full-text search, demo seeders, feature tests |
+| [x] | NP1 | Articles and taxonomy API | articles (status, scheduling, featured, breaking, view count, SEO, both languages), nested categories, tags, author profiles, revisions, public endpoints incl. full-text search, demo seeders, feature tests |
 | [ ] | NP2 | Newsroom admin | article list with filters and bulk status, editor (rich text, image upload, tags, SEO, scheduling, revision history), categories, tags, authors, roles writer / editor / admin, homepage slots manager |
 | [ ] | NP3 | Reader portal | homepage, category, article, tag, author and search pages in both languages, NewsArticle structured data, sitemap, Open Graph, scheduled articles hidden until their time |
 | [ ] | NP4 | Audience features | RSS feeds, newsletter signup + CSV export, most-read widget, moderated comments, advertisement slots, 404 with latest stories |

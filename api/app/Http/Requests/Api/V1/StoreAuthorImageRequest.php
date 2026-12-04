@@ -5,11 +5,11 @@ namespace App\Http\Requests\Api\V1;
 use App\Services\MediaService;
 use Illuminate\Foundation\Http\FormRequest;
 
-class StorePostImageRequest extends FormRequest
+class StoreAuthorImageRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->can('update', $this->route('post')) ?? false;
+        return $this->user()?->can('update', $this->route('author')) ?? false;
     }
 
     /** @return array<string, mixed> */

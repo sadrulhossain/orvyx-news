@@ -1,8 +1,8 @@
 <?php
 
 use App\Jobs\SendRevalidateWebhook;
+use App\Models\Article;
 use App\Models\ContactMessage;
-use App\Models\Post;
 use App\Models\TeamMember;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\Client\RequestException;
@@ -29,12 +29,12 @@ it('posts a signed webhook with the changed tag when content is saved', function
 
 it('fires on update and delete too, tagged per table', function () {
     Http::fake();
-    $post = Post::create(['title' => 'T', 'slug' => 't']);
-    $post->update(['title' => 'U']);
-    $post->delete();
+    $article = Article::create(['title' => 'T', 'slug' => 't']);
+    $article->update(['title' => 'U']);
+    $article->delete();
 
     Http::assertSentCount(3);
-    Http::assertSent(fn (Request $request) => $request['tags'] === ['posts']);
+    Http::assertSent(fn (Request $request) => $request['tags'] === ['articles']);
 });
 
 it('stays quiet without a URL and for non-public data', function () {
@@ -57,9 +57,9 @@ it('fails the job (so the queue retries) on a non-2xx answer or a missing secret
 });
 
 it('retries with backoff and is unique per tag set', function () {
-    $job = new SendRevalidateWebhook(['team_members', 'posts']);
+    $job = new SendRevalidateWebhook(['team_members', 'articles']);
 
     expect($job->tries)->toBe(5)
         ->and($job->backoff)->not->toBeEmpty()
-        ->and($job->uniqueId())->toBe('team_members,posts');
+        ->and($job->uniqueId())->toBe('team_members,articles');
 });

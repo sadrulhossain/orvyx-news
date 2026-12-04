@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '../../../../components/JsonLd'
 import { Picture } from '../../../../components/Media'
-import { getPost, getSettings } from '../../../../lib/api'
+import { getArticle, getSettings } from '../../../../lib/api'
 import { getMessages, isLocale, localePath } from '../../../../lib/i18n'
 import { articleJsonLd, pageMetadata } from '../../../../lib/seo'
 
@@ -11,7 +11,7 @@ type Props = { params: Promise<{ locale: string; slug: string }> }
 
 async function load(locale: string, slug: string) {
   if (!isLocale(locale) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) notFound()
-  const post = await getPost(locale, slug)
+  const post = await getArticle(locale, slug)
   if (!post) notFound()
 
   return post
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/blog/${post.slug}`,
     siteName: settings.site_name,
     title: post.seo_title || post.title,
-    description: post.seo_description || post.excerpt,
+    description: post.seo_description || post.summary,
     image: post.image?.url,
     type: 'article',
     publishedTime: post.published_at,
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-export default async function PostPage({ params }: Props) {
+export default async function ArticlePage({ params }: Props) {
   const { locale, slug } = await params
   const [post, settings] = await Promise.all([load(locale, slug), getSettings(locale)])
   const t = getMessages(locale).blog

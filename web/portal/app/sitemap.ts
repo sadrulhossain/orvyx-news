@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getList, getPosts, getSections } from '../lib/api'
+import { getList, getArticles, getSections } from '../lib/api'
 import { defaultLocale, localePath, locales } from '../lib/i18n'
 import { SECTION_PAGES } from '../lib/section-page'
 import { absolute } from '../lib/seo'
@@ -10,7 +10,7 @@ import { absolute } from '../lib/seo'
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sections = await getSections(defaultLocale)
-  const posts = await allPosts()
+  const articles = await allArticles()
 
   const paths: { path: string; modified?: string }[] = [
     { path: '/' },
@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/contact' },
     { path: '/privacy' },
     { path: '/terms' },
-    ...posts.map((p) => ({ path: `/blog/${p.slug}`, modified: p.updated_at })),
+    ...articles.map((p) => ({ path: `/blog/${p.slug}`, modified: p.updated_at })),
   ]
 
   return paths.flatMap(({ path, modified }) =>
@@ -31,9 +31,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   )
 }
 
-async function allPosts() {
-  const first = await getPosts(defaultLocale)
-  const rest = await Promise.all(Array.from({ length: Math.max(0, first.lastPage - 1) }, (_, i) => getPosts(defaultLocale, { page: i + 2 })))
+async function allArticles() {
+  const first = await getArticles(defaultLocale)
+  const rest = await Promise.all(Array.from({ length: Math.max(0, first.lastPage - 1) }, (_, i) => getArticles(defaultLocale, { page: i + 2 })))
 
-  return [first, ...rest].flatMap((page) => page.posts)
+  return [first, ...rest].flatMap((page) => page.articles)
 }
