@@ -16,11 +16,7 @@ class SiteDataSeeder extends Seeder
         $this->call([
             SiteSettingsSeeder::class,
             SiteSectionsSeeder::class,
-            SiteServicesSeeder::class,
-            SitePricingSeeder::class,
-            SiteTestimonialsSeeder::class,
             SiteTeamSeeder::class,
-            SiteFaqsSeeder::class,
             SiteBlogSeeder::class,
         ]);
     }

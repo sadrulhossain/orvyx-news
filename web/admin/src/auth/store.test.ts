@@ -6,7 +6,7 @@ import { useAuth } from './store'
 
 vi.mock('../lib/navigate', () => ({ navigate: vi.fn() }))
 
-const me = { id: 1, name: 'A', email: 'a@example.test', is_superadmin: false, roles: [], permissions: ['faqs.view'] }
+const me = { id: 1, name: 'A', email: 'a@example.test', is_superadmin: false, roles: [], permissions: ['team.view'] }
 const tokens = { access_token: 'access-1', refresh_token: 'refresh-1', expires_in: 3600 }
 
 const json = (body: unknown, status = 200) =>
@@ -42,11 +42,11 @@ describe('auth store', () => {
   })
 
   it('answers can() from the loaded permissions', () => {
-    expect(useAuth.getState().can('faqs.view')).toBe(false)
+    expect(useAuth.getState().can('team.view')).toBe(false)
 
     useAuth.getState().setUser(me as never)
-    expect(useAuth.getState().can('faqs.view')).toBe(true)
-    expect(useAuth.getState().can('faqs.delete')).toBe(false)
+    expect(useAuth.getState().can('team.view')).toBe(true)
+    expect(useAuth.getState().can('team.delete')).toBe(false)
   })
 
   it('clear() drops everything', () => {
@@ -133,7 +133,7 @@ describe('token refresh', () => {
 
 describe('sign-in', () => {
   it('startLogin leaves for the authorize URL with an S256 challenge and stores only verifier and state', async () => {
-    await startLogin('/faqs')
+    await startLogin('/team')
 
     const url = new URL(vi.mocked(navigate).mock.calls[0][0])
     expect(url.pathname).toBe('/oauth/authorize')
@@ -144,16 +144,16 @@ describe('sign-in', () => {
     expect(url.searchParams.get('redirect_uri')).toBe(`${location.origin}/auth/callback`)
 
     const saved = JSON.parse(sessionStorage.getItem('admin.pkce') ?? '{}')
-    expect(saved.returnTo).toBe('/faqs')
+    expect(saved.returnTo).toBe('/team')
     expect(saved.state).toBe(url.searchParams.get('state'))
     expect(saved.verifier).not.toBe(url.searchParams.get('code_challenge'))
   })
 
   it('completeLogin exchanges the code with the verifier and resolves to the return path', async () => {
-    sessionStorage.setItem('admin.pkce', JSON.stringify({ verifier: 'v', state: 's', returnTo: '/faqs' }))
+    sessionStorage.setItem('admin.pkce', JSON.stringify({ verifier: 'v', state: 's', returnTo: '/team' }))
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(json(tokens))
 
-    expect(await completeLogin('?code=abc&state=s')).toBe('/faqs')
+    expect(await completeLogin('?code=abc&state=s')).toBe('/team')
 
     const body = sentBody(fetchMock)
     expect(body.get('grant_type')).toBe('authorization_code')

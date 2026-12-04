@@ -44,9 +44,9 @@ singleton reference: Settings. Paths below are relative to `api/app` unless note
 - OpenAPI: `php artisan scramble:export --path=storage/openapi.json` (php container) exports Scramble's spec to `packages/api-types/openapi.json`; commit it when routes change.
 
 ## Frontend (phase 7)
-- Theme: import `tailwindcss` then `@gd/tokens/<app>.css` in the app's one CSS file. Use token utilities (`bg-primary-600`, `text-ink`,
+- Theme: import `tailwindcss` then `@orvyx-news/tokens/<app>.css` in the app's one CSS file. Use token utilities (`bg-primary-600`, `text-ink`,
   `border-line`, `font-display`), never raw hex. New tokens go in packages/tokens, not in an app.
-- Data: type API data with `components['schemas'][...]` from `@gd/api-types`; call the API with `@gd/api-client` (`createClient`), never raw fetch.
+- Data: type API data with `components['schemas'][...]` from `@orvyx-news/api-types`; call the API with `@orvyx-news/api-client` (`createClient`), never raw fetch.
 - Regenerate after API changes: `scramble:export` (migrated DB), then `pnpm generate:types`; commit both outputs.
 - Tailwind only sees literal class names: map values to full class strings, do not build them with template pieces.
 

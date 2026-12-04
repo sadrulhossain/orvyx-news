@@ -1,4 +1,4 @@
-import { ApiError, createClient } from '@gd/api-client'
+import { ApiError, createClient } from '@orvyx-news/api-client'
 import { defaultLocale } from './i18n'
 
 /**
@@ -11,10 +11,6 @@ export const REVALIDATE = 3600
 const TAGS: Record<string, string> = {
   settings: 'settings',
   sections: 'sections',
-  faqs: 'faqs',
-  pricing: 'pricings',
-  services: 'services',
-  testimonials: 'testimonials',
   team: 'team_members',
   gallery: 'gallery_items',
   categories: 'categories',
@@ -68,21 +64,6 @@ export interface Section {
   is_visible: boolean
 }
 
-export interface Service {
-  id: number
-  title: string
-  description: string | null
-  image: Media | null
-}
-
-export interface Testimonial {
-  id: number
-  author_name: string
-  author_role: string | null
-  quote: string
-  image: Media | null
-}
-
 export interface TeamMember {
   id: number
   name: string
@@ -96,24 +77,6 @@ export interface GalleryItem {
   title: string | null
   caption: string | null
   image: Media | null
-}
-
-export interface Pricing {
-  id: number
-  service_id: number
-  service?: { id: number; title: string }
-  name: string
-  price: string
-  unit: string | null
-  description: string | null
-  features: string | null
-  is_featured: boolean
-}
-
-export interface Faq {
-  id: number
-  question: string
-  answer: string
 }
 
 type Listing<T> = { data: T[] }
@@ -180,23 +143,6 @@ export async function getCategories(locale: string): Promise<Category[]> {
   return ((await apiFor(locale).request('GET', '/v1/public/categories')) as Listing<Category>).data
 }
 
-/** One visible service; null when it is hidden or gone (the API answers 404). */
-export async function getService(locale: string, id: string): Promise<Service | null> {
-  try {
-    return ((await apiFor(locale).request('GET', `/v1/public/services/${encodeURIComponent(id)}`)) as { data: Service }).data
-  } catch (error) {
-    if (error instanceof ApiError && error.status === 404) return null
-    throw error
-  }
-}
-
-/** Visible prices of visible services, in service order; optionally those of one service. */
-export async function getPricing(locale: string, serviceId?: number | string): Promise<Pricing[]> {
-  const query = serviceId === undefined ? '' : `?service_id=${encodeURIComponent(String(serviceId))}`
-
-  return ((await apiFor(locale).request('GET', `/v1/public/pricing${query}`)) as Listing<Pricing>).data
-}
-
-export async function getList<T>(locale: string, resource: 'services' | 'testimonials' | 'team' | 'gallery' | 'faqs'): Promise<T[]> {
+export async function getList<T>(locale: string, resource: 'team' | 'gallery'): Promise<T[]> {
   return ((await apiFor(locale).request('GET', `/v1/public/${resource}`)) as Listing<T>).data
 }

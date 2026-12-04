@@ -4,7 +4,7 @@ use App\Models\User;
 use Database\Seeders\OauthClientSeeder;
 use Illuminate\Support\Str;
 
-const PKCE_CLIENT = 'e98a6a07-2975-4f52-941e-d9b6b27eb580';
+const PKCE_CLIENT = '2b248899-d7f0-49c6-907f-08e221ec3dcd';
 const PKCE_REDIRECT = 'http://admin.example.test/auth/callback';
 
 function pkceChallenge(string $verifier): string

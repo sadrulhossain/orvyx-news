@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState, type ReactNode } from 'react'
-import { ApiError } from '@gd/api-client'
+import { ApiError } from '@orvyx-news/api-client'
 import { api } from '../api'
 import { useAuth } from '../auth/store'
 import { blank, fieldErrors, payload } from '../lib/crud'
@@ -39,11 +39,11 @@ export interface CrudConfig {
   key: string
   path: string
   title: string
-  /** Collection endpoint, e.g. `/v1/faqs`; rows live at `${endpoint}/${id}`. */
+  /** Collection endpoint, e.g. `/v1/team`; rows live at `${endpoint}/${id}`. */
   endpoint: string
   columns: Column<Row>[]
   fields: CrudField[]
-  /** Singular noun for dialogs: "FAQ". */
+  /** Singular noun for dialogs: "Team member". */
   noun: string
   /** Text identifying a row in the delete confirmation. */
   rowLabel?: (row: Row) => string

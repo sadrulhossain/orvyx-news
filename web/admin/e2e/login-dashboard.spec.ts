@@ -18,7 +18,7 @@ test('sign in through the API login page and land on the dashboard', async ({ pa
   await page.getByRole('button', { name: 'Sign in' }).click()
 
   await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
-  await expect(page.getByTestId('count-faqs')).toBeVisible()
+  await expect(page.getByTestId('count-team')).toBeVisible()
   await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible()
   await page.screenshot({ path: 'e2e/screenshots/dashboard.png' })
 })

@@ -8,12 +8,12 @@ export async function typeChecks() {
   const health = await api.get('/v1/health')
   void health
 
-  const faq = await api.get('/v1/faqs/{faq}', { path: { faq: 1 } })
-  const question: string = faq.data.question
-  void question
+  const member = await api.get('/v1/team/{teamMember}', { path: { teamMember: 1 } })
+  const name: string = member.data.name
+  void name
 
-  await api.patch('/v1/faqs/{faq}', { path: { faq: 1 }, body: { answer: 'New' } })
-  const gone: void = await api.delete('/v1/faqs/{faq}', { path: { faq: 1 } })
+  await api.put('/v1/team/{teamMember}', { path: { teamMember: 1 }, body: { role: 'New' } })
+  const gone: void = await api.delete('/v1/team/{teamMember}', { path: { teamMember: 1 } })
   void gone
 
   await api.post('/v1/contact', {
@@ -24,13 +24,13 @@ export async function typeChecks() {
   await api.get('/v1/nope')
 
   // @ts-expect-error path params are required
-  await api.get('/v1/faqs/{faq}')
+  await api.get('/v1/team/{teamMember}')
 
   // @ts-expect-error wrong param type
-  await api.get('/v1/faqs/{faq}', { path: { faq: 'one' } })
+  await api.get('/v1/team/{teamMember}', { path: { teamMember: 'one' } })
 
   // @ts-expect-error body field has the wrong type
-  await api.patch('/v1/faqs/{faq}', { path: { faq: 1 }, body: { sort_order: 'first' } })
+  await api.put('/v1/team/{teamMember}', { path: { teamMember: 1 }, body: { sort_order: 'first' } })
 
   // @ts-expect-error GET-only path
   await api.delete('/v1/health')

@@ -5,16 +5,16 @@ each service lists its own `environment:` (no `env_file`). Commit only `*.exampl
 
 | Variable | Used by | Default | Notes |
 |----------|---------|---------|-------|
-| COMPOSE_PROJECT_NAME | compose | gdsite | container names are `${COMPOSE_PROJECT_NAME}-<tech>` |
+| COMPOSE_PROJECT_NAME | compose | orvyx-news | container names are `${COMPOSE_PROJECT_NAME}-<tech>` |
 | COMPOSE_PROFILES | compose | dev | `dev` enables mailpit |
 | APP_ENV | php* | local | |
-| APP_DOMAIN | nginx, node, php* | gdsite.localhost | portal = APP_DOMAIN, `admin.` and `api.` subdomains |
+| APP_DOMAIN | nginx, node, php* | orvyx-news.localhost | portal = APP_DOMAIN, `admin.` and `api.` subdomains |
 | PHP_VERSION, LARAVEL_VERSION, COMPOSER_VERSION, NODE_VERSION, NEXT_VERSION, NGINX_VERSION, MARIADB_VERSION, MAILPIT_VERSION, VITE_VERSION, REACT_VERSION | compose build/images, the version check (docs/VERSIONS.md) | see docs/VERSIONS.md | must match VERSIONS.md |
-| NGINX_HTTP_PORT | nginx | 28080 | published on all interfaces |
-| MARIADB_PORT | mariadb | 28306 | bound to 127.0.0.1 |
-| MAILPIT_SMTP_PORT / MAILPIT_UI_PORT | mailpit | 28025 / 28026 | bound to 127.0.0.1 |
-| PORTAL_DEV_PORT / ADMIN_DEV_PORT | node, nginx | 28300 / 28301 | not published; nginx proxies to them |
-| MARIADB_DATABASE / MARIADB_USER / MARIADB_PASSWORD | mariadb, php* | gdsite / gdsite / change-me | php gets them as DB_DATABASE / DB_USERNAME / DB_PASSWORD; tests use `<MARIADB_DATABASE>_testing` |
+| NGINX_HTTP_PORT | nginx | 36080 | published on all interfaces |
+| MARIADB_PORT | mariadb | 36306 | bound to 127.0.0.1 |
+| MAILPIT_SMTP_PORT / MAILPIT_UI_PORT | mailpit | 36025 / 36026 | bound to 127.0.0.1 |
+| PORTAL_DEV_PORT / ADMIN_DEV_PORT | node, nginx | 36300 / 36301 | not published; nginx proxies to them |
+| MARIADB_DATABASE / MARIADB_USER / MARIADB_PASSWORD | mariadb, php* | orvyx_news / orvyx_news / change-me | php gets them as DB_DATABASE / DB_USERNAME / DB_PASSWORD; tests use `<MARIADB_DATABASE>_testing` |
 | MARIADB_ROOT_PASSWORD | mariadb | change-me | only used by `sh scripts/ensure-test-db.sh` to create the testing database |
 | UPLOADS_CONTAINER_PATH | php*, nginx, Dockerfile | /var/www/uploads | disk root and volume mount point; nginx serves `/uploads/` |
 | UPLOADS_MAX_MB | php*, nginx | 5 | validation, php.ini upload limits and nginx `client_max_body_size` |

@@ -1,4 +1,4 @@
-import { ApiError, createClient } from '@gd/api-client'
+import { ApiError, createClient } from '@orvyx-news/api-client'
 import { useState } from 'react'
 
 // Full class names on purpose: Tailwind only generates utilities it can find as literal strings.
@@ -28,7 +28,7 @@ const api = createClient({
   baseUrl: `${location.origin}/api`,
 })
 
-/** Admin theme showcase: tokens from @gd/tokens/admin.css and one typed call through @gd/api-client. */
+/** Admin theme showcase: tokens from @orvyx-news/tokens/admin.css and one typed call through @orvyx-news/api-client. */
 export function Showcase() {
   const [health, setHealth] = useState('not checked')
 
@@ -45,7 +45,7 @@ export function Showcase() {
     <main className="mx-auto max-w-4xl space-y-8 bg-canvas p-6 text-ink">
       <header>
         <h1 className="text-2xl font-semibold">Admin theme</h1>
-        <p className="text-ink-muted">Tokens from @gd/tokens/admin.css, dense and neutral.</p>
+        <p className="text-ink-muted">Tokens from @orvyx-news/tokens/admin.css, dense and neutral.</p>
       </header>
 
       <section className="space-y-2">

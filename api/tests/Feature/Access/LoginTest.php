@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\ContactMessage;
-use App\Models\Faq;
+use App\Models\TeamMember;
 use App\Models\User;
 use Database\Seeders\DashboardModuleSeeder;
 use Illuminate\Support\Facades\Auth;
@@ -39,10 +39,10 @@ it('throttles repeated login attempts', function () {
 });
 
 it('ends the browser session and returns to the admin signed-out page', function () {
-    config(['access.oauth_admin_client.redirect_uri' => 'http://admin.example.test:28080/auth/callback']);
+    config(['access.oauth_admin_client.redirect_uri' => 'http://admin.example.test:36080/auth/callback']);
     $this->actingAs(User::factory()->create(), 'web');
 
-    $this->get('/logout')->assertRedirect('http://admin.example.test:28080/signed-out');
+    $this->get('/logout')->assertRedirect('http://admin.example.test:36080/signed-out');
 
     expect(Auth::guard('web')->check())->toBeFalse();
 });
@@ -53,18 +53,18 @@ it('requires authentication to log out', function () {
 
 it('serves dashboard counts only for modules the user can view', function () {
     $this->seed(DashboardModuleSeeder::class);
-    Faq::create(['question' => 'Q', 'answer' => 'A']);
-    Faq::create(['question' => 'Q2', 'answer' => 'A']);
+    TeamMember::create(['name' => 'N', 'role' => 'R']);
+    TeamMember::create(['name' => 'N', 'role' => 'R']);
 
     $this->getJson('/api/v1/dashboard')->assertUnauthorized();
 
     actingAsRole('nobody');
     $this->getJson('/api/v1/dashboard')->assertForbidden();
 
-    actingAsRole('viewer', ['dashboard.view', 'faqs.view']);
-    $response = $this->getJson('/api/v1/dashboard')->assertOk()->assertJsonPath('data.faqs', 2);
+    actingAsRole('viewer', ['dashboard.view', 'team.view']);
+    $response = $this->getJson('/api/v1/dashboard')->assertOk()->assertJsonPath('data.team', 2);
 
-    expect(array_keys($response->json('data')))->toBe(['faqs']);
+    expect(array_keys($response->json('data')))->toBe(['team']);
 });
 
 it('adds unread contact messages for users who can view the inbox', function () {

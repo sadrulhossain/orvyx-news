@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { ApiError } from '@gd/api-client'
+import { ApiError } from '@orvyx-news/api-client'
 import { api } from '../api'
 import { useAuth } from '../auth/store'
 import { BilingualField } from '../components/BilingualField'

@@ -46,9 +46,9 @@ Revisit when Passport releases a version that allows phpseclib >=4.0.3; then dro
 ## 009 - Frontend: one pnpm workspace, source-only packages
 2026-11-12. Root package.json + pnpm-workspace.yaml (`web/*`, `packages/*`) with a single `pnpm-lock.yaml`; shared versions live in the
 workspace `catalog:` so react/react-dom/tailwindcss/typescript resolve once. pnpm runs via corepack (`packageManager`). Packages export
-TypeScript/CSS source (no build step): Next and Vite compile them. `@gd/tokens` is Tailwind 4 `@theme` CSS, one file per app
-(`admin.css`, `portal.css`, both on `base.css`); each theme resets `--color-*` so only its own palette exists. `@gd/api-types` is
-generated from `packages/api-types/openapi.json` (`pnpm generate:types`, committed output). `@gd/api-client` is a dependency-free typed
+TypeScript/CSS source (no build step): Next and Vite compile them. `@orvyx-news/tokens` is Tailwind 4 `@theme` CSS, one file per app
+(`admin.css`, `portal.css`, both on `base.css`); each theme resets `--color-*` so only its own palette exists. `@orvyx-news/api-types` is
+generated from `packages/api-types/openapi.json` (`pnpm generate:types`, committed output). `@orvyx-news/api-client` is a dependency-free typed
 fetch: Scramble documents updates as PUT while the API takes PATCH, so `patch` reuses the `put` types. Re-export the spec with `php artisan scramble:export` (php container) after migrating the dev DB (Scramble reads column types from it; without migrations every field degrades to `string`).
 The node container mounts the repo at /app with named volumes over every node_modules; `docker compose run --rm --no-deps -T -e NODE_ENV=production node sh -c 'cd /app && corepack enable && pnpm install --frozen-lockfile && pnpm generate:types && pnpm -r --if-present typecheck && pnpm -r --if-present build'` installs, regenerates types,
 typechecks and builds both apps with NODE_ENV=production (Next prerender breaks under NODE_ENV=development).
@@ -70,3 +70,6 @@ Sign-out: `POST /v1/logout` revokes the access and refresh tokens, then the brow
 returns to `/signed-out`. Modules are config (`web/admin/src/modules.ts` -> `CrudPage`). Gaps: the sidebar has no icons; menu rows whose screen is
 not built yet (posts, messages, settings) land on the 404 page. Browser tests run in the `e2e` compose service (official Playwright image,
 profile `e2e`), not in the node container: Alpine's Chromium would not install reliably here.
+
+## 012 - Base commit
+2026-12-04. This repository started from commit `3eade4d9a84283c96255ab7d7fc31b15d5c7f644` (Phase NP0). No other reference to where it came from is kept, and nothing is pinned beyond the versions in docs/VERSIONS.md.

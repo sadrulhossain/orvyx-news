@@ -1,6 +1,6 @@
 # Upgrade
 
-Two kinds of upgrade: **your site to a newer release of this boilerplate**, and **the pinned software** (PHP, Node, nginx, MariaDB, packages). Both end the same way: back up, deploy, check.
+Two kinds of upgrade: **the site to a newer release of Orvyx News**, and **the pinned software** (PHP, Node, nginx, MariaDB, packages). Both end the same way: back up, deploy, check.
 
 ## Before every upgrade
 
@@ -62,9 +62,5 @@ Code rolls back this way; the **database does not**. If the release ran migratio
 sh scripts/restore.sh backups/<timestamp-before-upgrade>
 ```
 
-Migrations in this boilerplate are written to be additive, but a restore is the only guaranteed way back. This is why the backup comes first.
+Migrations here are written to be additive, but a restore is the only guaranteed way back. This is why the backup comes first.
 
-## Updating the boilerplate itself in a fork
-
-Add the original repository as `upstream`, then `git fetch upstream --tags` and merge a tag (`git merge v1.1.0`). Conflicts are most likely in `docs/`, `packages/tokens/*.css`, `web/portal/messages/*.json` and `DatabaseSeeder.php`.
-Keep your customisations in the files [CUSTOMIZE.md](CUSTOMIZE.md) names, and avoid editing shared code unless you must; that keeps merges small.

@@ -1,10 +1,10 @@
 # Customize
 
-Everything here is a code change in your fork, then the README checks (Pest, Pint, Larastan, security gates). Content (texts, images, services, posts, hours, section visibility) is edited in the admin, not in code.
+Everything here is a code change in this repository, then the README checks (Pest, Pint, Larastan, security gates). Content (texts, images, posts, hours, section visibility) is edited in the admin, not in code.
 
 ## Brand colours and fonts
 
-Colours, radii and fonts are design tokens, one file per app, shared through the `@gd/tokens` package:
+Colours, radii and fonts are design tokens, one file per app, shared through the `@orvyx-news/tokens` package:
 
 | App | File | Utilities |
 |-----|------|-----------|
@@ -22,8 +22,8 @@ Rules that keep the site accessible and consistent:
   (`docker compose --profile e2e run --rm --no-deps -T -w /app/web/portal e2e npx playwright test a11y`) and fix any `color-contrast` it reports.
 - Tailwind only sees literal class names. Write `'bg-brand-700'`, do not build class names from pieces.
 - Logo and favicon: upload them in the admin under Access > Settings > General. The favicon may be an .ico, PNG, JPEG or WebP. They show in the portal header, footer and tab icon and in the admin sidebar and tab. Until you upload them, the built-in mark (`components/SiteLogo.tsx`, `web/portal/public/icon.svg`) is used. The site name, tagline, address, phone, email and opening hours are Settings in the admin.
-- Landing page: the hero (title, description, banner) is under Content > Hero; About us (title, text, image) is under Content > About us; the other sections are under Content > Sections. Pricing is a section that starts hidden: add prices per service under Content > Pricing, then switch the Pricing section on in Content > Sections. It then appears in the Explore menu, as a "See our pricing" block on the landing page, on /pricing, and on each service page. The currency code and symbol are in Settings > General.
-- Sample content: `php artisan db:seed --class="DatabaseSeedersSiteSiteDataSeeder"` fills settings, sections, services, testimonials, team, FAQs and blog posts with demo text (or run one `Site*Seeder` alone). They are not part of `DatabaseSeeder`; re-running updates the same rows.
+- Landing page: the hero (title, description, banner) is under Content > Hero; About us (title, text, image) is under Content > About us; the other sections are under Content > Sections. The currency code and symbol are in Settings > General.
+- Sample content: `php artisan db:seed --class="DatabaseSeedersSiteSiteDataSeeder"` fills settings, sections, team and blog posts with demo text (or run one `Site*Seeder` alone). They are not part of `DatabaseSeeder`; re-running updates the same rows.
 - Fonts: the portal uses the system sans-serif stack for headings (no font download). To use a web font, self-host it and update `--font-display`; the CSP allows `font-src 'self' data:` only.
 
 ## A second language
@@ -42,7 +42,7 @@ To run with one language only, set `LOCALE_SUPPORTED=en`; the switcher and the `
 
 ## Add a module (a new managed content type)
 
-Follow [PATTERNS.md](PATTERNS.md) literally; it is the contract. The shortest path is to copy a close relative (Services for a list with an image, FAQs for a plain list, Settings for a single row):
+Follow [PATTERNS.md](PATTERNS.md) literally; it is the contract. The shortest path is to copy a close relative (Team for a list with an image, Categories for a plain list, Settings for a single row):
 
 1. API, in the order of "New module checklist": migration and model, policy, FormRequests, Resource, controller, routes inside the `auth:api` group, `<Module>ModuleSeeder` (permissions `<module>.view|create|update|delete`, a menu row, role grants) added to `DatabaseSeeder`, tests.
 2. `php artisan security:routes` must still pass: every new route needs a `can:` middleware or a policy/Gate call.
@@ -55,11 +55,11 @@ Follow [PATTERNS.md](PATTERNS.md) literally; it is the contract. The shortest pa
 
 ## Add a section to the home page
 
-Sections are the blocks of the home page (hero, about, services, contact, ...). The admin can show, hide, reorder and edit their text and image; code is needed only for a new kind.
+Sections are the blocks of the home page (hero, about, contact, ...). The admin can show, hide, reorder and edit their text and image; code is needed only for a new kind.
 
 1. API: add the key and its default title to `DEFAULTS` in `api/database/seeders/SectionsModuleSeeder.php` (`'key' => ['Title', visible]`; optional sections start hidden) and seed it (`db:seed --class=SectionsModuleSeeder`). Seeding only creates missing rows; it never overwrites edits.
 2. Portal: render it in `web/portal/components/sections/index.tsx` (`SectionBlock` picks the view by `section.key`; the generic text and image view is the default, so a text-only section needs no code).
-   If it lists data (like services), fetch it in `lib/api.ts` and pass it in.
-3. Optional own page (`/about`, `/services`, ...): add the key to `SECTION_PAGES` in `web/portal/lib/section-page.tsx` and create `app/[locale]/<key>/page.tsx` containing `export default sectionPage('<key>')` (copy `about/page.tsx`); add it to the sitemap's paths if it needs more than the default. The header then links to the page instead of a home anchor.
+   If it lists data (like the team), fetch it in `lib/api.ts` and pass it in.
+3. Optional own page (`/about`, `/gallery`, ...): add the key to `SECTION_PAGES` in `web/portal/lib/section-page.tsx` and create `app/[locale]/<key>/page.tsx` containing `export default sectionPage('<key>')` (copy `about/page.tsx`); add it to the sitemap's paths if it needs more than the default. The header then links to the page instead of a home anchor.
 4. Add the section title to the messages if it needs a fixed label, in both message files.
 5. Run the axe spec and the README checks.

@@ -1,6 +1,6 @@
 # Dev stack. Every service lists its own environment; no env_file.
 x-php: &php
-  image: ${COMPOSE_PROJECT_NAME}-php:${PHP_VERSION}
+  image: orvyx-news-api:local
   build:
     context: ./docker/php
     args:

@@ -1,11 +1,11 @@
-import type { paths } from '@gd/api-types'
+import type { paths } from '@orvyx-news/api-types'
 
 /**
  * Typed fetch client. Paths, path/query params, request bodies and responses all come from
  * the generated OpenAPI types, so a wrong path or payload is a compile error.
  *
  *   const api = createClient({ baseUrl: 'http://api.example.test/api', getToken: () => token })
- *   const { data } = await api.get('/v1/faqs/{faq}', { path: { faq: 1 } })
+ *   const { data } = await api.get('/v1/team/{teamMember}', { path: { teamMember: 1 } })
  *
  * Scramble documents resource updates as PUT; the API also accepts PATCH for partial updates,
  * so `patch` reuses the `put` types.
@@ -139,4 +139,4 @@ export function createClient(options: ClientOptions) {
 }
 
 export type ApiClient = ReturnType<typeof createClient>
-export type { components, paths } from '@gd/api-types'
+export type { components, paths } from '@orvyx-news/api-types'
