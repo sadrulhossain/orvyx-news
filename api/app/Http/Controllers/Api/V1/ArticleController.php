@@ -4,15 +4,18 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Enums\ArticleStatus;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\V1\BulkArticleStatusRequest;
 use App\Http\Requests\Api\V1\StoreArticleRequest;
 use App\Http\Requests\Api\V1\UpdateArticleRequest;
 use App\Http\Resources\Api\V1\ArticleResource;
 use App\Http\Resources\Api\V1\ArticleRevisionResource;
 use App\Http\Resources\Api\V1\ArticleSummaryResource;
 use App\Models\Article;
+use App\Models\ArticleRevision;
 use App\Models\Category;
 use App\Services\MediaService;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
@@ -22,7 +25,7 @@ use Illuminate\Validation\Rule;
 class ArticleController extends Controller
 {
     /** Relations every list needs, loaded together so a page costs a fixed number of queries. */
-    private const LIST_RELATIONS = ['category', 'author', 'tags'];
+    public const LIST_RELATIONS = ['category', 'author', 'tags'];
 
     /**
      * List articles (public)
@@ -214,6 +217,47 @@ class ArticleController extends Controller
         Gate::authorize('view', $article);
 
         return ArticleRevisionResource::collection($article->revisions()->with('user')->orderByDesc('id')->get());
+    }
+
+    /**
+     * Restore a revision
+     *
+     * Puts a revision's title and body (both languages) back on the article. The text it replaces becomes a new revision.
+     */
+    public function restoreRevision(Article $article, ArticleRevision $revision): ArticleResource
+    {
+        Gate::authorize('update', $article);
+        abort_unless($revision->article_id === $article->id, 404);
+
+        $article->update($revision->only(['title', 'title_2nd', 'body', 'body_2nd']));
+
+        return new ArticleResource($article->load(self::LIST_RELATIONS));
+    }
+
+    /**
+     * Change the status of several articles
+     *
+     * Sets `draft`, `in_review` or `published` on up to 100 articles. Articles the user may not change (live ones, for a
+     * writer) are skipped; the response says how many were updated and which ids were skipped.
+     */
+    public function bulkStatus(BulkArticleStatusRequest $request): JsonResponse
+    {
+        $status = ArticleStatus::from($request->validated('status'));
+        $updated = [];
+        $skipped = [];
+
+        foreach (Article::query()->whereIn('id', $request->validated('ids'))->get() as $article) {
+            if ($request->user()->cannot('update', $article)) {
+                $skipped[] = $article->id;
+
+                continue;
+            }
+
+            $article->update(['status' => $status]);
+            $updated[] = $article->id;
+        }
+
+        return response()->json(['data' => ['updated' => $updated, 'skipped' => $skipped]]);
     }
 
     /** Delete an article */

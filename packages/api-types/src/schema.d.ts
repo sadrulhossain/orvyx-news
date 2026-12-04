@@ -86,6 +86,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/articles/bulk-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change the status of several articles
+         * @description Sets `draft`, `in_review` or `published` on up to 100 articles. Articles the user may not change (live ones, for a
+         *     writer) are skipped; the response says how many were updated and which ids were skipped.
+         */
+        post: operations["article.bulkStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/articles": {
         parameters: {
             query?: never;
@@ -128,6 +149,26 @@ export interface paths {
         post?: never;
         /** Delete an article */
         delete: operations["articles.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/articles/{article}/revisions/{revision}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore a revision
+         * @description Puts a revision's title and body (both languages) back on the article. The text it replaces becomes a new revision.
+         */
+        post: operations["article.restoreRevision"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -557,6 +598,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/homepage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Homepage slots (public)
+         * @description The lead story, top stories and editor's picks, each a list of published articles in the editors' order.
+         *     Articles that are not live yet are left out. No authentication.
+         */
+        get: operations["homepage.publicShow"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/homepage-slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List homepage slots
+         * @description Every slot with its articles, whatever their status, so editors see what is pinned.
+         */
+        get: operations["homepage.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/homepage-slots/{slot}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Fill a homepage slot
+         * @description Replaces the slot with `article_ids`, in order. The slot's size limit applies.
+         */
+        put: operations["homepage.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/meta/locales": {
         parameters: {
             query?: never;
@@ -878,7 +980,7 @@ export interface paths {
          * Show a section panel
          * @description Title and text (both languages) and image of the hero or about section.
          */
-        get: operations["v1.sectionPanel.show_21"];
+        get: operations["v1.sectionPanel.show_22"];
         put?: never;
         post?: never;
         delete?: never;
@@ -888,7 +990,7 @@ export interface paths {
          * Update a section panel
          * @description Partial update of the title and text (both languages).
          */
-        patch: operations["v1.sectionPanel.update_22"];
+        patch: operations["v1.sectionPanel.update_23"];
         trace?: never;
     };
     "/v1/hero/image": {
@@ -904,9 +1006,9 @@ export interface paths {
          * Upload the section image
          * @description Multipart field `image` (jpeg, png or webp). Replaces the current image.
          */
-        post: operations["v1.sectionPanel.storeImage_23"];
+        post: operations["v1.sectionPanel.storeImage_24"];
         /** Remove the section image */
-        delete: operations["v1.sectionPanel.destroyImage_24"];
+        delete: operations["v1.sectionPanel.destroyImage_25"];
         options?: never;
         head?: never;
         patch?: never;
@@ -923,7 +1025,7 @@ export interface paths {
          * Show a section panel
          * @description Title and text (both languages) and image of the hero or about section.
          */
-        get: operations["v1.sectionPanel.show_25"];
+        get: operations["v1.sectionPanel.show_26"];
         put?: never;
         post?: never;
         delete?: never;
@@ -933,7 +1035,7 @@ export interface paths {
          * Update a section panel
          * @description Partial update of the title and text (both languages).
          */
-        patch: operations["v1.sectionPanel.update_26"];
+        patch: operations["v1.sectionPanel.update_27"];
         trace?: never;
     };
     "/v1/about/image": {
@@ -949,9 +1051,9 @@ export interface paths {
          * Upload the section image
          * @description Multipart field `image` (jpeg, png or webp). Replaces the current image.
          */
-        post: operations["v1.sectionPanel.storeImage_27"];
+        post: operations["v1.sectionPanel.storeImage_28"];
         /** Remove the section image */
-        delete: operations["v1.sectionPanel.destroyImage_28"];
+        delete: operations["v1.sectionPanel.destroyImage_29"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1318,7 +1420,7 @@ export interface components {
         /** AuthorResource */
         AuthorResource: {
             id: number;
-            /** @description The login behind a profile is private: only signed-in staff see it. */
+            /** @description The login behind a profile is private: it is left out of every public route. */
             user_id?: number | null;
             name: string;
             name_2nd: string | null;
@@ -1330,6 +1432,12 @@ export interface components {
             image: string;
             /** Format: date-time */
             updated_at: string | null;
+        };
+        /** BulkArticleStatusRequest */
+        BulkArticleStatusRequest: {
+            ids: number[];
+            /** @enum {string} */
+            status: "draft" | "in_review" | "published";
         };
         /** CategoryResource */
         CategoryResource: {
@@ -1657,6 +1765,10 @@ export interface components {
             sort_order?: number;
             is_visible?: boolean;
         };
+        /** UpdateHomepageSlotRequest */
+        UpdateHomepageSlotRequest: {
+            article_ids: number[];
+        };
         /** UpdateMenuRequest */
         UpdateMenuRequest: {
             title?: string;
@@ -1976,6 +2088,37 @@ export interface operations {
             };
         };
     };
+    "article.bulkStatus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkArticleStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            updated: string[];
+                            skipped: string[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "articles.index": {
         parameters: {
             query?: {
@@ -2139,6 +2282,36 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "article.restoreRevision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The article ID */
+                article: number;
+                /** @description The revision ID */
+                revision: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ArticleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ArticleResource"] & Record<string, never>;
+                    };
+                };
             };
             401: components["responses"]["AuthenticationException"];
             403: components["responses"]["AuthorizationException"];
@@ -3061,6 +3234,95 @@ export interface operations {
             };
         };
     };
+    "homepage.publicShow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            key: string;
+                            label: string;
+                            limit: string;
+                            articles: unknown[];
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    "homepage.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            key: string;
+                            label: string;
+                            limit: string;
+                            articles: unknown[];
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "homepage.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slot: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateHomepageSlotRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            key: string;
+                            label: string;
+                            limit: string;
+                            articles: unknown[];
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "v1.locales": {
         parameters: {
             query?: never;
@@ -3661,7 +3923,7 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
-    "v1.sectionPanel.show_21": {
+    "v1.sectionPanel.show_22": {
         parameters: {
             query?: never;
             header?: never;
@@ -3685,7 +3947,7 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "v1.sectionPanel.update_22": {
+    "v1.sectionPanel.update_23": {
         parameters: {
             query?: never;
             header?: never;
@@ -3714,7 +3976,7 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
-    "v1.sectionPanel.storeImage_23": {
+    "v1.sectionPanel.storeImage_24": {
         parameters: {
             query?: never;
             header?: never;
@@ -3743,7 +4005,7 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
-    "v1.sectionPanel.destroyImage_24": {
+    "v1.sectionPanel.destroyImage_25": {
         parameters: {
             query?: never;
             header?: never;
@@ -3767,7 +4029,7 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "v1.sectionPanel.show_25": {
+    "v1.sectionPanel.show_26": {
         parameters: {
             query?: never;
             header?: never;
@@ -3791,7 +4053,7 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "v1.sectionPanel.update_26": {
+    "v1.sectionPanel.update_27": {
         parameters: {
             query?: never;
             header?: never;
@@ -3820,7 +4082,7 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
-    "v1.sectionPanel.storeImage_27": {
+    "v1.sectionPanel.storeImage_28": {
         parameters: {
             query?: never;
             header?: never;
@@ -3849,7 +4111,7 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
-    "v1.sectionPanel.destroyImage_28": {
+    "v1.sectionPanel.destroyImage_29": {
         parameters: {
             query?: never;
             header?: never;
