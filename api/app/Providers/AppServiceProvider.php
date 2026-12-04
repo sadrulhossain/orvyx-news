@@ -2,12 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\Article;
+use App\Models\Author;
 use App\Models\Category;
 use App\Models\GalleryItem;
 use App\Models\OAuthClient;
-use App\Models\Post;
 use App\Models\Section;
 use App\Models\Setting;
+use App\Models\Tag;
 use App\Models\TeamMember;
 use App\Models\User;
 use App\Observers\ContentObserver;
@@ -43,8 +45,8 @@ class AppServiceProvider extends ServiceProvider
 
         // Public content changes -> queued signed webhook so the portal revalidates its cache.
         foreach ([
-            Category::class, GalleryItem::class, Post::class, Section::class,
-            Setting::class, TeamMember::class,
+            Article::class, Author::class, Category::class, GalleryItem::class, Section::class,
+            Setting::class, Tag::class, TeamMember::class,
         ] as $model) {
             $model::observe(ContentObserver::class);
         }

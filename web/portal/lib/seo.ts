@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import type { Post, Settings } from './api'
+import type { Article, Settings } from './api'
 import { defaultLocale, localePath, locales } from './i18n'
 
 /** Public origin of the portal, for canonical URLs, Open Graph, the sitemap and JSON-LD. Set SITE_URL in production. */
@@ -86,14 +86,14 @@ export function localBusinessJsonLd(settings: Settings, locale: string): Record<
 }
 
 /** schema.org Article for a blog post; the publisher is the business. */
-export function articleJsonLd(post: Post, settings: Settings, locale: string): Record<string, unknown> {
+export function articleJsonLd(post: Article, settings: Settings, locale: string): Record<string, unknown> {
   const url = absolute(localePath(locale, `/blog/${post.slug}`))
 
   return clean({
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
-    description: post.seo_description ?? post.excerpt,
+    description: post.seo_description ?? post.summary,
     image: post.image?.url,
     datePublished: post.published_at ?? post.updated_at,
     dateModified: post.updated_at,

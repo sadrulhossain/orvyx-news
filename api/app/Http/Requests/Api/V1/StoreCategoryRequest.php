@@ -23,6 +23,7 @@ class StoreCategoryRequest extends FormRequest
             ]),
             'slug' => ['required', 'string', 'max:120', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', Rule::unique('categories', 'slug')],
             'sort_order' => ['sometimes', 'integer', 'min:0', 'max:65535'],
+            'parent_id' => ['nullable', 'integer', Rule::exists('categories', 'id')],
         ];
     }
 }

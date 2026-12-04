@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Api\V1\ArticleController;
+use App\Http\Controllers\Api\V1\ArticleImageController;
+use App\Http\Controllers\Api\V1\AuthorController;
+use App\Http\Controllers\Api\V1\AuthorImageController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\ContactMessageController;
@@ -13,8 +17,6 @@ use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\MeMenusController;
 use App\Http\Controllers\Api\V1\MenuController;
 use App\Http\Controllers\Api\V1\PermissionController;
-use App\Http\Controllers\Api\V1\PostController;
-use App\Http\Controllers\Api\V1\PostImageController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\RoleController;
 use App\Http\Controllers\Api\V1\SectionController;
@@ -22,6 +24,7 @@ use App\Http\Controllers\Api\V1\SectionImageController;
 use App\Http\Controllers\Api\V1\SectionPanelController;
 use App\Http\Controllers\Api\V1\SettingController;
 use App\Http\Controllers\Api\V1\SettingImageController;
+use App\Http\Controllers\Api\V1\TagController;
 use App\Http\Controllers\Api\V1\TeamMemberController;
 use App\Http\Controllers\Api\V1\TeamMemberImageController;
 use App\Http\Controllers\Api\V1\UserController;
@@ -39,8 +42,13 @@ Route::prefix('v1')->group(function (): void {
         Route::get('public/team', [TeamMemberController::class, 'publicIndex']);
         Route::get('public/gallery', [GalleryItemController::class, 'publicIndex']);
         Route::get('public/categories', [CategoryController::class, 'publicIndex']);
-        Route::get('public/posts', [PostController::class, 'publicIndex']);
-        Route::get('public/posts/{slug}', [PostController::class, 'publicShow']);
+        Route::get('public/articles', [ArticleController::class, 'publicIndex']);
+        Route::get('public/articles/popular', [ArticleController::class, 'publicPopular']);
+        Route::get('public/articles/search', [ArticleController::class, 'publicSearch']);
+        Route::get('public/articles/{slug}', [ArticleController::class, 'publicShow']);
+        Route::get('public/tags', [TagController::class, 'publicIndex']);
+        Route::get('public/authors', [AuthorController::class, 'publicIndex']);
+        Route::get('public/authors/{slug}', [AuthorController::class, 'publicShow']);
     });
 
     // Contact form: captcha first, then the throttled submit.
@@ -92,9 +100,14 @@ Route::prefix('v1')->group(function (): void {
 
         // Blog
         Route::apiResource('categories', CategoryController::class);
-        Route::apiResource('posts', PostController::class);
-        Route::post('posts/{post}/image', [PostImageController::class, 'store']);
-        Route::delete('posts/{post}/image', [PostImageController::class, 'destroy']);
+        Route::apiResource('articles', ArticleController::class);
+        Route::get('articles/{article}/revisions', [ArticleController::class, 'revisions']);
+        Route::post('articles/{article}/image', [ArticleImageController::class, 'store']);
+        Route::delete('articles/{article}/image', [ArticleImageController::class, 'destroy']);
+        Route::apiResource('tags', TagController::class);
+        Route::apiResource('authors', AuthorController::class);
+        Route::post('authors/{author}/image', [AuthorImageController::class, 'store']);
+        Route::delete('authors/{author}/image', [AuthorImageController::class, 'destroy']);
 
         // Contact inbox (no create/delete)
         Route::apiResource('contact-messages', ContactMessageController::class)

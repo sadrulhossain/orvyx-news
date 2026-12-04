@@ -73,3 +73,12 @@ profile `e2e`), not in the node container: Alpine's Chromium would not install r
 
 ## 012 - Base commit
 2026-12-04. This repository started from commit `3eade4d9a84283c96255ab7d7fc31b15d5c7f644` (Phase NP0). No other reference to where it came from is kept, and nothing is pinned beyond the versions in docs/VERSIONS.md.
+
+## 013 - Articles replace blog posts (NP1)
+2026-12-04. `Post` became `Article` (table `articles`); the inherited migrations were edited in place, so a fresh database has no `posts`.
+- **Status** is one string column: `draft`, `in_review`, `published`, `scheduled` (`App\Enums\ArticleStatus`). Saving `published` with no time sets `published_at` to now; a future time stores `scheduled`, a past time on `scheduled` stores `published`. Readers see an article when its status is `published` or `scheduled` and `published_at` has passed, so a scheduled story goes live with no job.
+- **Taxonomy**: categories nest through `parent_id` (filtering by a category includes everything below it; deleting one lifts its children); tags are free labels (`article_tag`); authors are public bylines (`authors`), optionally linked to a login through `user_id`, which public routes never expose.
+- **Revisions**: an article's `updating` hook stores the previous title and body (both languages) whenever either changes. Listing is `GET /v1/articles/{id}/revisions`; restore comes with the NP2 editor.
+- **Views**: `view_count` is raised by a plain query (`toBase()->increment`) on each public detail request, so it never touches `updated_at`, model events or the revalidate webhook. Next's page cache means a cached page is counted when it is regenerated, not per reader; exact counting is a later decision.
+- **Search** uses MariaDB FULLTEXT indexes (`articles_search_first`, `articles_search_second`) plus a substring match on titles, because the default full-text tokenizer splits Bangla words unreliably. InnoDB indexes only committed rows, so tests cover the title match and the demo database covers the full-text path.
+- **Locales**: `LOCALE_SUPPORTED` now defaults to `en,bn` (this product is bilingual); `bn` is the second language stored in the `*_2nd` columns.

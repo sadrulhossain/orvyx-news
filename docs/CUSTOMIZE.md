@@ -1,6 +1,6 @@
 # Customize
 
-Everything here is a code change in this repository, then the README checks (Pest, Pint, Larastan, security gates). Content (texts, images, posts, hours, section visibility) is edited in the admin, not in code.
+Everything here is a code change in this repository, then the README checks (Pest, Pint, Larastan, security gates). Content (texts, images, articles, hours, section visibility) is edited in the admin, not in code.
 
 ## Brand colours and fonts
 
@@ -23,7 +23,7 @@ Rules that keep the site accessible and consistent:
 - Tailwind only sees literal class names. Write `'bg-brand-700'`, do not build class names from pieces.
 - Logo and favicon: upload them in the admin under Access > Settings > General. The favicon may be an .ico, PNG, JPEG or WebP. They show in the portal header, footer and tab icon and in the admin sidebar and tab. Until you upload them, the built-in mark (`components/SiteLogo.tsx`, `web/portal/public/icon.svg`) is used. The site name, tagline, address, phone, email and opening hours are Settings in the admin.
 - Landing page: the hero (title, description, banner) is under Content > Hero; About us (title, text, image) is under Content > About us; the other sections are under Content > Sections. The currency code and symbol are in Settings > General.
-- Sample content: `php artisan db:seed --class="DatabaseSeedersSiteSiteDataSeeder"` fills settings, sections, team and blog posts with demo text (or run one `Site*Seeder` alone). They are not part of `DatabaseSeeder`; re-running updates the same rows.
+- Sample content: `php artisan db:seed --class="DatabaseSeedersSiteSiteDataSeeder"` fills settings, sections, team and news (categories, tags, authors and articles) with demo text (or run one `Site*Seeder` alone). They are not part of `DatabaseSeeder`; re-running updates the same rows.
 - Fonts: the portal uses the system sans-serif stack for headings (no font download). To use a web font, self-host it and update `--font-display`; the CSP allows `font-src 'self' data:` only.
 
 ## A second language

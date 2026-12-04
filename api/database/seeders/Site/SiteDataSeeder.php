@@ -17,7 +17,7 @@ class SiteDataSeeder extends Seeder
             SiteSettingsSeeder::class,
             SiteSectionsSeeder::class,
             SiteTeamSeeder::class,
-            SiteBlogSeeder::class,
+            SiteNewsSeeder::class,
         ]);
     }
 }

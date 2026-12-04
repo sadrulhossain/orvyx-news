@@ -15,7 +15,7 @@ A ready-to-launch website for a small business. Visitors get a fast public websi
 - **A branded website** with their logo, favicon, colours, business name, contact details, opening hours and social links.
 - **Two languages**: English plus one more of their choice (for example Bangla). Visitors switch language from the header; the second language has its own address (`/bn`).
 - **An admin dashboard** to change all content without code, with an overview of what has been added and which messages are unread.
-- **Staff accounts with roles**: the owner decides who can see and edit what (for example a writer who can only edit blog posts).
+- **Staff accounts with roles**: the owner decides who can see and edit what (for example a writer who can only edit articles).
 - **A contact inbox**: messages from the contact form arrive in the admin (and by email), can be read and marked as read.
 - **Ready for search engines**: page titles and descriptions, social-sharing previews, a sitemap and structured data are produced automatically.
 - **Works on phones**, tablets and desktops, for both the website and the admin.

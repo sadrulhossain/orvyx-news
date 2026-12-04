@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Picture } from '../../../components/Media'
 import { DefaultMark } from '../../../components/SiteLogo'
-import { getCategories, getPosts, getSettings } from '../../../lib/api'
+import { getCategories, getArticles, getSettings } from '../../../lib/api'
 import { getMessages, isLocale, localePath } from '../../../lib/i18n'
 import { pageMetadata } from '../../../lib/seo'
 
@@ -44,7 +44,7 @@ export default async function BlogIndex({ params, searchParams }: Props) {
   const query = parse(await searchParams)
   const messages = getMessages(locale)
   const t = messages.blog
-  const [{ posts, page, lastPage }, categories] = await Promise.all([getPosts(locale, query), getCategories(locale)])
+  const [{ articles, page, lastPage }, categories] = await Promise.all([getArticles(locale, query), getCategories(locale)])
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long' })
 
   return (
@@ -74,11 +74,11 @@ export default async function BlogIndex({ params, searchParams }: Props) {
         </nav>
       )}
 
-      {posts.length === 0 ? (
+      {articles.length === 0 ? (
         <p className="mt-10 text-ink-muted">{t.empty}</p>
       ) : (
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
+          {articles.map((post) => (
             <li key={post.id} className="flex flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift">
               {post.image ? (
                 <Picture image={post.image} className="aspect-[3/2] w-full object-cover" />
@@ -97,7 +97,7 @@ export default async function BlogIndex({ params, searchParams }: Props) {
                     {post.title}
                   </Link>
                 </h2>
-                {post.excerpt && <p className="text-ink-muted">{post.excerpt}</p>}
+                {post.summary && <p className="text-ink-muted">{post.summary}</p>}
               </div>
             </li>
           ))}

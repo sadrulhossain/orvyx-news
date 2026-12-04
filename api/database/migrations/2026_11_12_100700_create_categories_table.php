@@ -13,6 +13,7 @@ return new class extends Migration
             $table->string('name', 100);
             $table->string('name_2nd', 100)->nullable();
             $table->string('slug', 120)->unique();
+            $table->foreignId('parent_id')->nullable()->constrained('categories')->nullOnDelete();
             $table->unsignedSmallInteger('sort_order')->default(0);
             $table->timestamps();
         });

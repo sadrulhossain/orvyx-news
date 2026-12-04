@@ -1,7 +1,7 @@
 <?php
 
+use App\Models\Article;
 use App\Models\Category;
-use App\Models\Post;
 use App\Models\TeamMember;
 
 beforeEach(function () {
@@ -39,9 +39,9 @@ it('rejects unsupported languages', function () {
 
 it('localises nested and paginated resources', function () {
     $cat = Category::create(['name' => 'News', 'name_2nd' => 'খবর', 'slug' => 'news']);
-    Post::create(['title' => 'T', 'title_2nd' => 'শি', 'slug' => 't', 'is_published' => true, 'category_id' => $cat->id]);
+    Article::create(['title' => 'T', 'title_2nd' => 'শি', 'slug' => 't', 'status' => 'published', 'category_id' => $cat->id]);
 
-    $this->getJson('/api/v1/public/posts?lang=bn')
+    $this->getJson('/api/v1/public/articles?lang=bn')
         ->assertOk()
         ->assertJsonPath('data.0.title', 'শি')
         ->assertJsonPath('data.0.category.name', 'খবর')
@@ -49,5 +49,5 @@ it('localises nested and paginated resources', function () {
         ->assertJsonMissingPath('data.0.category.name_2nd')
         ->assertJsonPath('meta.current_page', 1);
 
-    $this->getJson('/api/v1/public/posts/t?lang=bn')->assertOk()->assertJsonPath('data.title', 'শি');
+    $this->getJson('/api/v1/public/articles/t?lang=bn')->assertOk()->assertJsonPath('data.title', 'শি');
 });

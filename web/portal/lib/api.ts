@@ -14,7 +14,7 @@ const TAGS: Record<string, string> = {
   team: 'team_members',
   gallery: 'gallery_items',
   categories: 'categories',
-  posts: 'posts',
+  articles: 'articles',
 }
 
 export function tagFor(url: string): string[] {
@@ -98,11 +98,11 @@ export interface Category {
   slug: string
 }
 
-export interface Post {
+export interface Article {
   id: number
   title: string
   slug: string
-  excerpt: string | null
+  summary: string | null
   /** Sanitised HTML (the API's HtmlSanitizer), safe to render as is. */
   body: string | null
   image: Media | null
@@ -113,26 +113,26 @@ export interface Post {
   updated_at: string
 }
 
-export interface PostPage {
-  posts: Post[]
+export interface ArticlePage {
+  articles: Article[]
   page: number
   lastPage: number
 }
 
 /** One page of published posts (12 per page), optionally of one category. */
-export async function getPosts(locale: string, { page = 1, category }: { page?: number; category?: string } = {}): Promise<PostPage> {
-  const body = (await apiFor(locale).request('GET', '/v1/public/posts', { query: { page, category } })) as {
-    data: Post[]
+export async function getArticles(locale: string, { page = 1, category }: { page?: number; category?: string } = {}): Promise<ArticlePage> {
+  const body = (await apiFor(locale).request('GET', '/v1/public/articles', { query: { page, category } })) as {
+    data: Article[]
     meta?: { current_page: number; last_page: number }
   }
 
-  return { posts: body.data, page: body.meta?.current_page ?? 1, lastPage: body.meta?.last_page ?? 1 }
+  return { articles: body.data, page: body.meta?.current_page ?? 1, lastPage: body.meta?.last_page ?? 1 }
 }
 
 /** One published post by slug; null when it is a draft, scheduled or gone. */
-export async function getPost(locale: string, slug: string): Promise<Post | null> {
+export async function getArticle(locale: string, slug: string): Promise<Article | null> {
   try {
-    return ((await apiFor(locale).request('GET', `/v1/public/posts/${encodeURIComponent(slug)}`)) as { data: Post }).data
+    return ((await apiFor(locale).request('GET', `/v1/public/articles/${encodeURIComponent(slug)}`)) as { data: Article }).data
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null
     throw error
