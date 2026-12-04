@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { Footer } from '../../components/Footer'
 import { Header } from '../../components/Header'
-import { getSections, getSettings } from '../../lib/api'
+import { getCategories, getSections, getSettings } from '../../lib/api'
 import { getMessages, isLocale, locales } from '../../lib/i18n'
 import { siteUrl } from '../../lib/seo'
 import '../globals.css'
@@ -35,7 +35,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params
   if (!isLocale(locale)) notFound()
 
-  const [settings, sections] = await Promise.all([getSettings(locale), getSections(locale)])
+  const [settings, sections, categories] = await Promise.all([getSettings(locale), getSections(locale), getCategories(locale)])
   const messages = getMessages(locale)
 
   return (
@@ -44,7 +44,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-10 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2">
           {messages.nav.skip}
         </a>
-        <Header locale={locale} settings={settings} sections={sections} messages={messages} />
+        <Header locale={locale} settings={settings} sections={sections} categories={categories} messages={messages} />
         <main id="main" className="flex-1">
           {children}
         </main>

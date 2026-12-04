@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getList, getArticles, getSections } from '../lib/api'
+import { getArticles, getCategories, getSections, getTags } from '../lib/api'
 import { defaultLocale, localePath, locales } from '../lib/i18n'
 import { SECTION_PAGES } from '../lib/section-page'
 import { absolute } from '../lib/seo'
@@ -10,16 +10,21 @@ import { absolute } from '../lib/seo'
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sections = await getSections(defaultLocale)
-  const articles = await allArticles()
+  const [articles, categories, tags] = await Promise.all([allArticles(), getCategories(defaultLocale), getTags(defaultLocale)])
+
+  const authors = [...new Map(articles.flatMap((a) => (a.author ? [[a.author.slug, a.author] as const] : []))).values()]
 
   const paths: { path: string; modified?: string }[] = [
     { path: '/' },
     ...sections.flatMap((s) => (SECTION_PAGES[s.key] ? [{ path: SECTION_PAGES[s.key]! }] : [])),
-    { path: '/blog' },
+    { path: '/search' },
+    ...categories.map((c) => ({ path: `/category/${c.slug}` })),
+    ...tags.map((t) => ({ path: `/tag/${t.slug}` })),
+    ...authors.map((a) => ({ path: `/author/${a.slug}` })),
     { path: '/contact' },
     { path: '/privacy' },
     { path: '/terms' },
-    ...articles.map((p) => ({ path: `/blog/${p.slug}`, modified: p.updated_at })),
+    ...articles.map((p) => ({ path: `/article/${p.slug}`, modified: p.updated_at })),
   ]
 
   return paths.flatMap(({ path, modified }) =>

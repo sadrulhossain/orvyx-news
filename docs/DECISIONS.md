@@ -92,3 +92,11 @@ profile `e2e`), not in the node container: Alpine's Chromium would not install r
 - **Bulk status** (`POST /v1/articles/bulk-status`) offers draft, in review and published (scheduling needs a time, so it stays in the editor). Rows the user may not change are skipped and reported, not failed.
 - **Revisions** are restored with `POST /v1/articles/{id}/revisions/{id}/restore`; the text it replaces becomes a new revision, so a restore can be undone.
 - **Homepage slots** are the table `homepage_slots` (slot, position, article). The slots and their sizes are fixed in `HomepageSlot::SLOTS` (lead 1, top stories 5, editor's picks 4); the public endpoint returns only live articles, so a pinned scheduled story appears when its time comes.
+
+## 015 - Reader portal routes (NP3)
+2026-12-05. The portal is a news site: `/` (front page), `/article/{slug}`, `/category/{slug}`, `/tag/{slug}`, `/author/{slug}`, `/search?q=`, each in both languages (`/bn/...`). The old `/blog` pages were removed and now return 404.
+- **Front page**: the editors' homepage slots win (lead, top stories, editor's picks); an empty slot is filled from the newest stories, and no story appears twice. Most read, a breaking strip and three category sections complete it.
+- **Hidden until live**: the portal never filters by date itself. It only renders what the public API returns, and the API serves a scheduled article from its `published_at`. Pages are cached for an hour or until the webhook fires, so a scheduled story can appear up to an hour late unless an article save revalidates the `articles` tag.
+- **Search** results are `noindex`; category, tag and author pages are indexed and listed in the sitemap, with later pages canonicalised to the first.
+- **Structured data**: `NewsArticle` (author as `Person`, publisher with logo), `BreadcrumbList`, `WebSite` with a search action, `Person` on author pages.
+- Views are counted when the API serves an article, which behind the portal cache means once per regeneration, not per reader (see 013).

@@ -6,6 +6,7 @@ use App\Enums\ArticleStatus;
 use App\Models\Article;
 use App\Models\Author;
 use App\Models\Category;
+use App\Models\HomepageSlot;
 use App\Models\Tag;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
@@ -46,6 +47,30 @@ class SiteNewsSeeder extends Seeder
             // Views are not fillable on purpose; set them directly so most-read lists look natural.
             Article::query()->whereKey($article->id)->update(['view_count' => $a['views'] ?? 0]);
             $article->tags()->sync(collect($a['tags'])->map(fn (string $slug) => $tags[$slug]->id)->all());
+        }
+
+        $this->pinHomepage();
+    }
+
+    /** Fills the homepage slots from the demo articles: the breaking story leads, featured and most read follow. */
+    private function pinHomepage(): void
+    {
+        $live = Article::query()->published()->orderByDesc('view_count')->get();
+        $lead = $live->firstWhere('is_breaking', true) ?? $live->first();
+        $rest = $live->reject(fn (Article $a) => $a->id === $lead?->id);
+
+        $slots = [
+            'lead' => collect([$lead])->filter(),
+            'top_stories' => $rest->where('is_featured', true)->concat($rest->where('is_featured', false))->take(5),
+            'editors_picks' => $rest->sortByDesc('published_at')->take(4),
+        ];
+
+        foreach ($slots as $slot => $articles) {
+            HomepageSlot::query()->where('slot', $slot)->delete();
+
+            foreach ($articles->values() as $i => $article) {
+                HomepageSlot::query()->create(['slot' => $slot, 'position' => $i + 1, 'article_id' => $article->id]);
+            }
         }
     }
 
