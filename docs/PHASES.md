@@ -34,3 +34,4 @@ Tick a phase only when it is finished and committed.
 | [x] | NP3 | Reader portal | homepage, category, article, tag, author and search pages in both languages, NewsArticle structured data, sitemap, Open Graph, scheduled articles hidden until their time |
 | [x] | NP4 | Audience features | RSS feeds, newsletter signup + CSV export, most-read widget, moderated comments, advertisement slots, 404 with latest stories |
 | [x] | NP5 | Hardening and demo data | endpoint security review, `make demo` / `make demo-reset`, indexes and N+1 check, backup and restore test, public page SEO, final identity check, README |
+| [x] | NP6 | Dependency updates | clear the `composer audit` advisories (laravel/framework 13.45.0, symfony 8.1.12+), raise the Laravel floor, re-run every gate, VERSIONS.md note |
