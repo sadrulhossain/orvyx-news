@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             TeamModuleSeeder::class,
             GalleryModuleSeeder::class,
             NewsModuleSeeder::class,
+            AudienceModuleSeeder::class,
             ContactModuleSeeder::class,
             SettingsModuleSeeder::class,
             AccessModuleSeeder::class,

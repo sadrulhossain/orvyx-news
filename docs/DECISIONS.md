@@ -100,3 +100,12 @@ profile `e2e`), not in the node container: Alpine's Chromium would not install r
 - **Search** results are `noindex`; category, tag and author pages are indexed and listed in the sitemap, with later pages canonicalised to the first.
 - **Structured data**: `NewsArticle` (author as `Person`, publisher with logo), `BreadcrumbList`, `WebSite` with a search action, `Person` on author pages.
 - Views are counted when the API serves an article, which behind the portal cache means once per regeneration, not per reader (see 013).
+
+## 016 - Audience features (NP4)
+2026-12-05.
+- **RSS** is built in the portal from the cached API reads (`lib/feed.ts`): `/feed.xml` (default language), `/<locale>/feed.xml` and `/<locale>/category/<slug>/feed.xml`, newest 12 stories. Dotted paths skip the locale proxy, so only the site feed has an unprefixed address.
+- **Newsletter**: `newsletter_subscribers` (email unique, locale). Signup is public with captcha, honeypot and its own throttle; a repeat address gets the same answer (no probing). There is **no confirmation email and no sending yet**: a double opt-in and an unsubscribe link belong with the mailing tool chosen later. Admin: list, search, delete, CSV export (`newsletter.export`, spreadsheet-formula cells prefixed with `'`).
+- **Most read** reuses `GET /public/articles/popular` as one `MostRead` component (front page, article page). Counts are per regeneration, see 013.
+- **Comments**: plain text, stored `pending`, shown only when a moderator sets `approved` (`comments.update`). The portal loads and posts them through `/api/comments/<slug>` (never cached), so moderation shows at once and article pages stay static. Public output has no email. Not threaded, no per-article switch.
+- **Advertisement slots**: three fixed placements (`AdSlot::KEYS`: header banner, sidebar, in article) seeded by `AudienceModuleSeeder`. A slot is an https image URL, a link and alt text, not code: no third-party scripts reach the page. Links are `rel="noopener noreferrer sponsored"`. Image upload is not offered; an external URL keeps the module small.
+- **404** lists the latest five stories of each locale, rendered on the server and picked by the client from the URL (no request headers, see PATTERNS portal rules).

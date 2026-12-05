@@ -18,6 +18,7 @@ const TAGS: Record<string, string> = {
   tags: 'tags',
   authors: 'authors',
   homepage: 'homepage_slots',
+  ads: 'ad_slots',
 }
 
 export function tagFor(url: string): string[] {
@@ -224,4 +225,17 @@ async function found<T>(load: () => Promise<{ data: T }>): Promise<T | null> {
 
 export async function getList<T>(locale: string, resource: 'team' | 'gallery'): Promise<T[]> {
   return ((await apiFor(locale).request('GET', `/v1/public/${resource}`)) as Listing<T>).data
+}
+
+export interface Ad {
+  key: 'header_banner' | 'sidebar' | 'in_article'
+  name: string
+  image_url: string
+  link_url: string | null
+  alt: string | null
+}
+
+/** Active advertisements, one per placement. */
+export async function getAds(locale: string): Promise<Ad[]> {
+  return ((await apiFor(locale).request('GET', '/v1/public/ads')) as Listing<Ad>).data
 }

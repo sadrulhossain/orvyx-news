@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '../../components/JsonLd'
+import { AdSlot } from '../../components/AdSlot'
 import { ArticleCard, ArticleGrid } from '../../components/news/ArticleCard'
-import { getArticles, getCategories, getHomepage, getPopular, getSettings, type Article, type Category } from '../../lib/api'
+import { MostRead } from '../../components/news/MostRead'
+import { getAds, getArticles, getCategories, getHomepage, getPopular, getSettings, type Article, type Category } from '../../lib/api'
 import { fill, getMessages, isLocale, localePath } from '../../lib/i18n'
 import { pageMetadata, websiteJsonLd } from '../../lib/seo'
 import Link from 'next/link'
@@ -29,13 +31,14 @@ export default async function Home({ params }: Props) {
 
   const messages = getMessages(locale)
   const t = messages.news
-  const [settings, slots, latest, breaking, popular, categories] = await Promise.all([
+  const [settings, slots, latest, breaking, popular, categories, ads] = await Promise.all([
     getSettings(locale),
     getHomepage(locale),
     getArticles(locale),
     getArticles(locale, { breaking: true }),
     getPopular(locale, 5),
     getCategories(locale),
+    getAds(locale).catch(() => []),
   ])
 
   // The editors' slots win; an empty slot falls back to the newest stories so the page is never bare.
@@ -93,16 +96,8 @@ export default async function Home({ params }: Props) {
           </div>
 
           <aside className="space-y-8">
-            <section aria-labelledby="most-read">
-              <h2 id="most-read" className={heading}>
-                {t.mostRead}
-              </h2>
-              <ol>
-                {popular.map((a, i) => (
-                  <ArticleCard key={a.id} article={a} locale={locale} messages={messages} variant="compact" rank={i + 1} />
-                ))}
-              </ol>
-            </section>
+            <MostRead articles={popular} locale={locale} messages={messages} headingClass={heading} />
+            <AdSlot ads={ads} slot="sidebar" label={messages.audience.ad} />
             {picks.length > 0 && (
               <section aria-labelledby="picks">
                 <h2 id="picks" className={heading}>

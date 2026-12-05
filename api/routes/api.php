@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AdSlotController;
 use App\Http\Controllers\Api\V1\ArticleController;
 use App\Http\Controllers\Api\V1\ArticleImageController;
 use App\Http\Controllers\Api\V1\AuthorController;
 use App\Http\Controllers\Api\V1\AuthorImageController;
 use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\CommentController;
 use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\ContactMessageController;
 use App\Http\Controllers\Api\V1\DashboardController;
@@ -17,6 +19,7 @@ use App\Http\Controllers\Api\V1\LogoutController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\MeMenusController;
 use App\Http\Controllers\Api\V1\MenuController;
+use App\Http\Controllers\Api\V1\NewsletterController;
 use App\Http\Controllers\Api\V1\PermissionController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\RoleController;
@@ -51,11 +54,15 @@ Route::prefix('v1')->group(function (): void {
         Route::get('public/tags', [TagController::class, 'publicIndex']);
         Route::get('public/authors', [AuthorController::class, 'publicIndex']);
         Route::get('public/authors/{slug}', [AuthorController::class, 'publicShow']);
+        Route::get('public/articles/{slug}/comments', [CommentController::class, 'publicIndex']);
+        Route::get('public/ads', [AdSlotController::class, 'publicIndex']);
     });
 
     // Contact form: captcha first, then the throttled submit.
     Route::get('public/captcha', [ContactController::class, 'captcha'])->middleware('throttle:30,1');
     Route::post('contact', [ContactController::class, 'store'])->middleware('throttle:contact');
+    Route::post('newsletter', [NewsletterController::class, 'store'])->middleware('throttle:newsletter');
+    Route::post('articles/{slug}/comments', [CommentController::class, 'store'])->middleware('throttle:comments');
 
     // Authenticated routes. Module routes add ->middleware('can:<permission>').
     Route::middleware('auth:api')->group(function (): void {
@@ -114,6 +121,12 @@ Route::prefix('v1')->group(function (): void {
         Route::apiResource('authors', AuthorController::class);
         Route::post('authors/{author}/image', [AuthorImageController::class, 'store']);
         Route::delete('authors/{author}/image', [AuthorImageController::class, 'destroy']);
+
+        // Audience: comment moderation, newsletter list + CSV, advertisement slots (edit-only)
+        Route::apiResource('comments', CommentController::class)->only(['index', 'show', 'update', 'destroy']);
+        Route::get('newsletter-subscribers/export', [NewsletterController::class, 'export']);
+        Route::apiResource('newsletter-subscribers', NewsletterController::class)->only(['index', 'destroy'])->parameters(['newsletter-subscribers' => 'newsletter_subscriber']);
+        Route::apiResource('ads', AdSlotController::class)->only(['index', 'show', 'update'])->parameters(['ads' => 'ad_slot']);
 
         // Contact inbox (no create/delete)
         Route::apiResource('contact-messages', ContactMessageController::class)

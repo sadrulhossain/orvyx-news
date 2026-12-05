@@ -4,6 +4,64 @@
  */
 
 export interface paths {
+    "/v1/public/ads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List active advertisements (public)
+         * @description Slots that are switched on and have an image. No authentication.
+         */
+        get: operations["adSlot.publicIndex"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List advertisement slots */
+        get: operations["ads.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ads/{adSlot}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show an advertisement slot */
+        get: operations["ads.show"];
+        /**
+         * Update an advertisement slot
+         * @description Slots are fixed; change the image, link, alt text and whether it is shown. A slot needs an image to go live.
+         */
+        put: operations["ads.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/articles": {
         parameters: {
             query?: never;
@@ -369,6 +427,89 @@ export interface paths {
          * @description Its articles are kept and become uncategorised; its sub-categories move to the top level.
          */
         delete: operations["categories.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/articles/{slug}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List approved comments of an article (public)
+         * @description Oldest first, 20 per page. Name, text and time only; never the email. 404 when the article is not live.
+         */
+        get: operations["comment.publicIndex"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/articles/{slug}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post a comment (public)
+         * @description Needs a valid captcha (`captcha_id`, `captcha_answer`); `website` is a honeypot and must stay empty. Throttled per IP.
+         *     The comment is stored as pending and shows up after a moderator approves it.
+         */
+        post: operations["comment.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List comments
+         * @description Newest first, 20 per page. Filters: `?status=pending|approved|rejected`, `?article=<id>`.
+         */
+        get: operations["comments.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/comments/{comment}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show a comment */
+        get: operations["comments.show"];
+        /**
+         * Moderate a comment
+         * @description Sets `status` to pending, approved or rejected.
+         */
+        put: operations["comments.update"];
+        post?: never;
+        /** Delete a comment */
+        delete: operations["comments.destroy"];
         options?: never;
         head?: never;
         patch?: never;
@@ -803,6 +944,84 @@ export interface paths {
         patch: operations["menu.update"];
         trace?: never;
     };
+    "/v1/newsletter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sign up for the newsletter (public)
+         * @description Needs a valid captcha (`captcha_id`, `captcha_answer`); `website` is a honeypot and must stay empty. Throttled per IP.
+         *     An address that is already subscribed gets the same answer, so the list cannot be probed.
+         */
+        post: operations["newsletter.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/newsletter-subscribers/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export newsletter subscribers as CSV
+         * @description Columns: email, locale, subscribed_at. Cells that could run as a spreadsheet formula are prefixed with an apostrophe.
+         */
+        get: operations["newsletter.export"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/newsletter-subscribers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List newsletter subscribers
+         * @description Newest first, 20 per page. `?q=` matches part of the address.
+         */
+        get: operations["newsletter-subscribers.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/newsletter-subscribers/{newsletterSubscriber}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a newsletter subscriber */
+        delete: operations["newsletter-subscribers.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/permissions": {
         parameters: {
             query?: never;
@@ -980,7 +1199,7 @@ export interface paths {
          * Show a section panel
          * @description Title and text (both languages) and image of the hero or about section.
          */
-        get: operations["v1.sectionPanel.show_22"];
+        get: operations["v1.sectionPanel.show_26"];
         put?: never;
         post?: never;
         delete?: never;
@@ -990,7 +1209,7 @@ export interface paths {
          * Update a section panel
          * @description Partial update of the title and text (both languages).
          */
-        patch: operations["v1.sectionPanel.update_23"];
+        patch: operations["v1.sectionPanel.update_27"];
         trace?: never;
     };
     "/v1/hero/image": {
@@ -1006,9 +1225,9 @@ export interface paths {
          * Upload the section image
          * @description Multipart field `image` (jpeg, png or webp). Replaces the current image.
          */
-        post: operations["v1.sectionPanel.storeImage_24"];
+        post: operations["v1.sectionPanel.storeImage_28"];
         /** Remove the section image */
-        delete: operations["v1.sectionPanel.destroyImage_25"];
+        delete: operations["v1.sectionPanel.destroyImage_29"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1025,7 +1244,7 @@ export interface paths {
          * Show a section panel
          * @description Title and text (both languages) and image of the hero or about section.
          */
-        get: operations["v1.sectionPanel.show_26"];
+        get: operations["v1.sectionPanel.show_30"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1035,7 +1254,7 @@ export interface paths {
          * Update a section panel
          * @description Partial update of the title and text (both languages).
          */
-        patch: operations["v1.sectionPanel.update_27"];
+        patch: operations["v1.sectionPanel.update_31"];
         trace?: never;
     };
     "/v1/about/image": {
@@ -1051,9 +1270,9 @@ export interface paths {
          * Upload the section image
          * @description Multipart field `image` (jpeg, png or webp). Replaces the current image.
          */
-        post: operations["v1.sectionPanel.storeImage_28"];
+        post: operations["v1.sectionPanel.storeImage_32"];
         /** Remove the section image */
-        delete: operations["v1.sectionPanel.destroyImage_29"];
+        delete: operations["v1.sectionPanel.destroyImage_33"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1337,6 +1556,16 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AdSlotResource */
+        AdSlotResource: {
+            id: number;
+            key: string;
+            name: string;
+            image_url: string | null;
+            link_url: string | null;
+            alt: string | null;
+            is_active: boolean;
+        };
         /** ArticleResource */
         ArticleResource: {
             id: number;
@@ -1450,6 +1679,27 @@ export interface components {
             /** Format: date-time */
             updated_at: string | null;
         };
+        /** CommentResource */
+        CommentResource: {
+            id: string;
+            article_id: string;
+            article?: {
+                id: string;
+                title: string;
+                slug: string;
+            };
+            name: string;
+            email: string;
+            body: string;
+            status: string;
+            created_at: string;
+        };
+        /**
+         * CommentStatus
+         * @description Moderation state of a reader comment. Only `approved` comments are public.
+         * @enum {string}
+         */
+        CommentStatus: "pending" | "approved" | "rejected";
         /** ContactMessageResource */
         ContactMessageResource: {
             id: number;
@@ -1487,6 +1737,21 @@ export interface components {
             path: string | null;
             permission_name: string | null;
             sort: number;
+        };
+        /** NewsletterSubscriberResource */
+        NewsletterSubscriberResource: {
+            id: number;
+            email: string;
+            locale: string | null;
+            /** Format: date-time */
+            created_at: string | null;
+        };
+        /** PublicCommentResource */
+        PublicCommentResource: {
+            id: string;
+            name: string;
+            body: string;
+            created_at: string;
         };
         /** ReorderMenusRequest */
         ReorderMenusRequest: {
@@ -1595,6 +1860,19 @@ export interface components {
             parent_id?: number | null;
         };
         /**
+         * StoreCommentRequest
+         * @description Public comment form. `website` is the honeypot.
+         */
+        StoreCommentRequest: {
+            name: string;
+            /** Format: email */
+            email: string;
+            body: string;
+            captcha_id: string;
+            captcha_answer: number;
+            website?: string;
+        };
+        /**
          * StoreContactMessageRequest
          * @description Public contact form. `website` is the honeypot: real visitors never see or fill it.
          */
@@ -1625,6 +1903,19 @@ export interface components {
             caption_2nd?: string | null;
             sort_order?: number;
             is_visible?: boolean;
+        };
+        /**
+         * StoreNewsletterSubscriberRequest
+         * @description Public newsletter signup. `website` is the honeypot.
+         */
+        StoreNewsletterSubscriberRequest: {
+            /** Format: email */
+            email: string;
+            /** @enum {string|null} */
+            locale?: "en" | "bn" | null;
+            captcha_id: string;
+            captcha_answer: number;
+            website?: string;
         };
         /** StoreRoleRequest */
         StoreRoleRequest: {
@@ -1713,6 +2004,15 @@ export interface components {
             /** Format: date-time */
             updated_at: string | null;
         };
+        /** UpdateAdSlotRequest */
+        UpdateAdSlotRequest: {
+            /** Format: uri */
+            image_url?: string | null;
+            /** Format: uri */
+            link_url?: string | null;
+            alt?: string | null;
+            is_active?: boolean;
+        };
         /** UpdateArticleRequest */
         UpdateArticleRequest: {
             title?: string;
@@ -1755,6 +2055,13 @@ export interface components {
             slug?: string;
             sort_order?: number;
             parent_id?: number | null;
+        };
+        /**
+         * UpdateCommentRequest
+         * @description Moderation: the only editable field is the status.
+         */
+        UpdateCommentRequest: {
+            status: components["schemas"]["CommentStatus"];
         };
         /** UpdateGalleryItemRequest */
         UpdateGalleryItemRequest: {
@@ -1934,6 +2241,113 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    "adSlot.publicIndex": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `AdSlotResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdSlotResource"][];
+                    };
+                };
+            };
+        };
+    };
+    "ads.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `AdSlotResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdSlotResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "ads.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The ad slot ID */
+                adSlot: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `AdSlotResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdSlotResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "ads.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The ad slot ID */
+                adSlot: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateAdSlotRequest"];
+            };
+        };
+        responses: {
+            /** @description `AdSlotResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdSlotResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "article.publicIndex": {
         parameters: {
             query?: {
@@ -2812,6 +3226,223 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
+    "comment.publicIndex": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `PublicCommentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PublicCommentResource"][];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "comment.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCommentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            received: boolean;
+                        };
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "comments.index": {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["CommentStatus"];
+                article?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `CommentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentResource"][];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "comments.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The comment ID */
+                comment: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CommentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "comments.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The comment ID */
+                comment: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCommentRequest"];
+            };
+        };
+        responses: {
+            /** @description `CommentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "comments.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The comment ID */
+                comment: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
     "contact.captcha": {
         parameters: {
             query?: never;
@@ -3564,6 +4195,129 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
+    "newsletter.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreNewsletterSubscriberRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            received: boolean;
+                        };
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "newsletter.export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "Transfer-Encoding": "chunked";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv; charset=UTF-8": string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "newsletter-subscribers.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `NewsletterSubscriberResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NewsletterSubscriberResource"][];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "newsletter-subscribers.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The newsletter subscriber ID */
+                newsletterSubscriber: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
     "v1.permission": {
         parameters: {
             query?: never;
@@ -3923,112 +4677,6 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
-    "v1.sectionPanel.show_22": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description `SectionResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["SectionResource"];
-                    };
-                };
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-        };
-    };
-    "v1.sectionPanel.update_23": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["UpdateSectionPanelRequest"];
-            };
-        };
-        responses: {
-            /** @description `SectionResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["SectionResource"];
-                    };
-                };
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-            422: components["responses"]["ValidationException"];
-        };
-    };
-    "v1.sectionPanel.storeImage_24": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": components["schemas"]["StoreSectionPanelImageRequest"];
-            };
-        };
-        responses: {
-            /** @description `SectionResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["SectionResource"];
-                    };
-                };
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-            422: components["responses"]["ValidationException"];
-        };
-    };
-    "v1.sectionPanel.destroyImage_25": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description `SectionResource` */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["SectionResource"];
-                    };
-                };
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-        };
-    };
     "v1.sectionPanel.show_26": {
         parameters: {
             query?: never;
@@ -4112,6 +4760,112 @@ export interface operations {
         };
     };
     "v1.sectionPanel.destroyImage_29": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SectionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SectionResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sectionPanel.show_30": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SectionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SectionResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sectionPanel.update_31": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateSectionPanelRequest"];
+            };
+        };
+        responses: {
+            /** @description `SectionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SectionResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sectionPanel.storeImage_32": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["StoreSectionPanelImageRequest"];
+            };
+        };
+        responses: {
+            /** @description `SectionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SectionResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sectionPanel.destroyImage_33": {
         parameters: {
             query?: never;
             header?: never;
