@@ -7,7 +7,7 @@ define quiet
 mkdir -p .cache; $(1) >$(LOG) 2>&1 || { tail -n 20 $(LOG); exit 1; }
 endef
 
-.PHONY: up down ports versions security t check env openapi web e2e backup
+.PHONY: up down ports versions security t check env openapi web e2e backup demo demo-reset
 
 env:
 	@[ -f .env ] || { cp .env.example .env; sed -i.bak "s|^APP_KEY=.*|APP_KEY=base64:$$(openssl rand -base64 32)|" .env; rm -f .env.bak; echo "created .env from .env.example (APP_KEY generated; change the passwords)"; }
@@ -58,6 +58,17 @@ check:
 	@$(MAKE) --no-print-directory versions
 	@$(MAKE) --no-print-directory security
 	@echo "check: ok"
+
+# sample newsroom content in both languages (invented outlet, people and stories); safe to repeat, it updates the same rows
+demo:
+	@$(COMPOSE) exec -T php php artisan db:seed --class="Database\Seeders\Site\SiteDataSeeder" --force
+	@echo "demo content loaded"
+
+# DESTROYS the database: rebuilds every table, seeds roles/menus/superadmin, then loads the demo content. Refuses on production.
+demo-reset:
+	@$(COMPOSE) exec -T php sh -c '[ "$$APP_ENV" != production ] || { echo "demo-reset: refused, APP_ENV=production" >&2; exit 1; }'
+	@$(COMPOSE) exec -T php php artisan migrate:fresh --seed --force
+	@$(MAKE) --no-print-directory demo
 
 # database + uploads + OAuth keys of the production stack into backups/ (docs/DEPLOY.md)
 backup:

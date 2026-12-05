@@ -5,7 +5,7 @@ namespace Database\Seeders\Site;
 use App\Models\Setting;
 use Illuminate\Database\Seeder;
 
-/** Sample business details. Run by hand: php artisan db:seed --class="Database\Seeders\Site\SiteSettingsSeeder" */
+/** Sample newsroom details (an invented outlet). Run by hand: php artisan db:seed --class="Database\Seeders\Site\SiteSettingsSeeder" */
 class SiteSettingsSeeder extends Seeder
 {
     public function run(): void
@@ -15,19 +15,19 @@ class SiteSettingsSeeder extends Seeder
         $off = ['open' => null, 'close' => null, 'closed' => true];
 
         Setting::current()->update([
-            'site_name' => 'Northwind Consulting',
-            'site_name_2nd' => 'নর্থউইন্ড কনসালটিং',
-            'tagline' => 'Practical advice that helps small businesses grow',
-            'tagline_2nd' => 'ব্যবহারিক পরামর্শ যা ছোট ব্যবসাকে এগিয়ে নিতে সাহায্য করে',
-            'address' => "12 Market Street\nSpringfield, 12345",
-            'address_2nd' => "১২ মার্কেট স্ট্রিট\nস্প্রিংফিল্ড, ১২৩৪৫",
+            'site_name' => 'The Meridian Post',
+            'site_name_2nd' => 'দ্য মেরিডিয়ান পোস্ট',
+            'tagline' => 'Independent news from the delta, in two languages',
+            'tagline_2nd' => 'ব-দ্বীপ থেকে স্বাধীন সংবাদ, দুই ভাষায়',
+            'address' => "Newsroom, 12 Press Lane\nDhaka 1000",
+            'address_2nd' => "নিউজরুম, ১২ প্রেস লেন\nঢাকা ১০০০",
             'phone' => '+1 555 010 2030',
-            'email' => 'hello@northwind.example',
+            'email' => 'newsroom@meridianpost.example',
             'hours' => ['mon' => $day, 'tue' => $day, 'wed' => $day, 'thu' => $day, 'fri' => $day, 'sat' => $half, 'sun' => $off],
             'social_links' => [
-                'facebook' => 'https://facebook.com/northwind.example',
-                'instagram' => 'https://instagram.com/northwind.example',
-                'linkedin' => 'https://linkedin.com/company/northwind-example',
+                'facebook' => 'https://facebook.com/meridianpost.example',
+                'instagram' => 'https://instagram.com/meridianpost.example',
+                'youtube' => 'https://youtube.com/@meridianpost.example',
             ],
         ]);
     }

@@ -5,17 +5,21 @@ namespace Database\Seeders\Site;
 use App\Models\Section;
 use Illuminate\Database\Seeder;
 
-/** Sample section copy; turns every section on. Run by hand (see SiteSettingsSeeder). */
+/** Sample section copy for the newsroom; turns every section on. Run by hand (see SiteSettingsSeeder). */
 class SiteSectionsSeeder extends Seeder
 {
     public function run(): void
     {
         $copy = [
-            'hero' => ['Grow with confidence', 'আত্মবিশ্বাসের সাথে এগিয়ে যান', 'We help local businesses plan, launch and scale with clear, honest guidance and hands-on support.', 'স্থানীয় ব্যবসাকে পরিকল্পনা, শুরু এবং প্রসারে আমরা সহায়তা করি স্পষ্ট ও সৎ দিকনির্দেশনা এবং সরাসরি সহযোগিতার মাধ্যমে।'],
-            'about' => ['About us', 'আমাদের সম্পর্কে', "Northwind started in 2012 with a simple idea: small businesses deserve the same quality of advice as large ones.\n\nToday our team of specialists supports more than 300 clients across retail, hospitality and professional services.", "নর্থউইন্ড ২০১২ সালে একটি সহজ ধারণা নিয়ে শুরু হয়েছিল: বড় প্রতিষ্ঠানের মতো ছোট ব্যবসাও সমান মানের পরামর্শ পাওয়ার যোগ্য।\n\nআজ আমাদের বিশেষজ্ঞ দল খুচরা, আতিথেয়তা ও পেশাদার সেবা খাতের ৩০০-র বেশি ক্লায়েন্টকে সহায়তা করছে।"],
-            'gallery' => ['Gallery', 'গ্যালারি', 'A look at our work and our workspace.', 'আমাদের কাজ এবং কর্মস্থলের একটি ঝলক।'],
-            'team' => ['Meet the team', 'আমাদের দলের সাথে পরিচিত হন', 'The people behind your results.', 'আপনার সাফল্যের পেছনের মানুষগুলো।'],
-            'contact' => ['Get in touch', 'যোগাযোগ করুন', 'Tell us about your project and we will reply within one working day.', 'আপনার প্রকল্প সম্পর্কে আমাদের জানান, আমরা এক কার্যদিবসের মধ্যে উত্তর দেব।'],
+            'hero' => ['Reporting that holds up', 'যে সংবাদ ভরসা জোগায়', 'Verified stories on politics, business, sport and culture, published in English and Bangla.', 'রাজনীতি, অর্থনীতি, খেলা ও সংস্কৃতির যাচাই করা খবর, ইংরেজি ও বাংলায়।'],
+            'about' => ['About The Meridian Post', 'দ্য মেরিডিয়ান পোস্ট সম্পর্কে', "The Meridian Post is an independent newsroom. We publish what we can verify, correct what we get wrong and keep reporting separate from advertising.
+
+Our reporters work in Dhaka and across the delta, and every story appears in English and Bangla.", "দ্য মেরিডিয়ান পোস্ট একটি স্বাধীন নিউজরুম। আমরা যা যাচাই করতে পারি তাই প্রকাশ করি, ভুল হলে সংশোধন করি এবং সংবাদকে বিজ্ঞাপন থেকে আলাদা রাখি।
+
+আমাদের প্রতিবেদকেরা ঢাকা ও দেশের নানা প্রান্তে কাজ করেন, এবং প্রতিটি খবর ইংরেজি ও বাংলায় প্রকাশিত হয়।"],
+            'gallery' => ['Photo desk', 'ফটো ডেস্ক', 'Pictures from our reporting.', 'আমাদের প্রতিবেদনের ছবি।'],
+            'team' => ['The newsroom', 'নিউজরুম', 'The editors and reporters behind the stories.', 'খবরের পেছনের সম্পাদক ও প্রতিবেদকেরা।'],
+            'contact' => ['Contact the newsroom', 'নিউজরুমে যোগাযোগ', 'Send a tip, a correction or a question. We read everything.', 'তথ্য, সংশোধনী বা প্রশ্ন পাঠান। আমরা সবকিছু পড়ি।'],
         ];
 
         $order = 0;
