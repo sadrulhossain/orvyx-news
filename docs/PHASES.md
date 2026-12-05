@@ -33,4 +33,4 @@ Tick a phase only when it is finished and committed.
 | [x] | NP2 | Newsroom admin | article list with filters and bulk status, editor (rich text, image upload, tags, SEO, scheduling, revision history), categories, tags, authors, roles writer / editor / admin, homepage slots manager |
 | [x] | NP3 | Reader portal | homepage, category, article, tag, author and search pages in both languages, NewsArticle structured data, sitemap, Open Graph, scheduled articles hidden until their time |
 | [x] | NP4 | Audience features | RSS feeds, newsletter signup + CSV export, most-read widget, moderated comments, advertisement slots, 404 with latest stories |
-| [ ] | NP5 | Hardening and demo data | endpoint security review, `make demo` / `make demo-reset`, indexes and N+1 check, backup and restore test, public page SEO, final identity check, README |
+| [x] | NP5 | Hardening and demo data | endpoint security review, `make demo` / `make demo-reset`, indexes and N+1 check, backup and restore test, public page SEO, final identity check, README |

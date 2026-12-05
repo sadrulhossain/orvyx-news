@@ -62,3 +62,28 @@ Next 16.4.5 and later (3 Nov 2026 release) and PHP 8.5.12 (21 Oct 2026, PHP2Shel
 - Speed fix: `not-found.tsx` read `headers()`, which made every locale route dynamic (no ISR, about 500 ms server time). It now takes the locale from the URL, so Home, About, Services, Contact, FAQ, Gallery, Privacy,
   Terms and the post and service detail pages are built once and revalidated hourly or by the tag webhook. The blog index stays dynamic (it reads `?page` and `?category`); its API reads are still cached.
   A production build needs the API reachable at build time.
+
+## Endpoint review (phase NP5)
+
+Reviewed 2026-12-05 on branch `feature/phase-np5-hardening-demo-data`. Covers the public and authenticated endpoints added in NP1 to NP4.
+
+| # | Area | Finding | Severity | Status |
+|---|------|---------|----------|--------|
+| 18 | Public reads | Full-text search and the form proxies had no rate limit. The API cannot limit server-rendered search (it sees the portal's address, see finding 2) | Medium | fixed: nginx `limit_req` (30/min per visitor, burst 10, 429) on `/search`, `/api/newsletter`, `/api/comments/*`, `/api/contact`, dev and production templates |
+| 19 | Leaks | Drafts, scheduled stories and comment emails must never reach a public answer | - | verified by `PublicSurfaceTest` (list, popular, search, homepage, detail, comments) |
+| 20 | Auth | Every non-public route answers 401 anonymously | - | verified by `PublicSurfaceTest` (walks the route table); `security:routes` still reports 0 unprotected routes |
+| 21 | Public forms | Newsletter and comments use captcha, honeypot and their own limiter; a repeat newsletter address gets the same answer (no probing) | - | verified (`AudienceTest`) |
+| 22 | CSV export | A subscriber address starting with `=`, `+`, `-` or `@` runs as a formula in a spreadsheet | Medium | fixed: cells are prefixed with `'` (`AudienceTest`) |
+| 23 | Ads | An ad is an https image plus a link, never markup or script; `javascript:` links are refused (`url:https,http`); links carry `rel="noopener noreferrer sponsored"` | - | verified |
+| 24 | Comments | Plain text, rendered escaped by React; the portal proxy only forwards slug-shaped paths | - | verified |
+| 25 | View counts | `view_count` rises on every API read of an article, so a bot can inflate "most read" | Low | accepted: behind the portal cache it counts regenerations, not readers (DECISIONS 013) |
+| 26 | Writers | No per-author ownership rule: a writer with `articles.update` can edit any non-live article | Low | accepted (DECISIONS 014) |
+| 27 | Newsletter | No double opt-in, so anyone can sign up someone else's address | Low | accepted until a mailer is chosen (DECISIONS 016) |
+| 28 | Dependencies | `composer audit` reports advisories in laravel/framework (numeric validation, fixed in 13.44.1) and symfony/http-kernel, mailer and routing | High | **open**: `composer update` of those packages, then re-run the suite |
+
+## Performance and data (phase NP5)
+
+- **N+1**: `PublicSurfaceTest` compares the query count of the public list, popular, search, homepage, categories and tags with 3 and with 12 articles; they must be equal. All pass.
+- **Indexes**: `EXPLAIN` on the hot queries uses an index each: article list `(status, published_at)`, breaking `(is_breaking, published_at)`, tag filter `article_tag(tag_id)`, comments `(article_id, status, id)`. The list shows `Using filesort` because it matches two statuses (published, scheduled) while ordering by time; at newsroom scale (tens of thousands of rows) this is fine, revisit if the table grows far beyond that.
+- **Backup and restore** (dev stack, `COMPOSE="docker compose"`): `scripts/backup.sh` produced database, uploads and OAuth key archives that pass the integrity checks. A subscriber added after the backup was gone after `scripts/restore.sh`, and the article and tag counts matched the backup. The production stack uses the same scripts with its own compose file.
+- **Public SEO** (checked on a live article page): title, description, canonical, hreflang for both languages plus x-default, Open Graph and Twitter tags, `NewsArticle` and `BreadcrumbList` JSON-LD, RSS discovery link; `robots.txt` and a sitemap of every page in both languages; search results are `noindex`; unknown article slugs return a real 404. An article without a cover now falls back to the site logo for `og:image`.

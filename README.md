@@ -1,7 +1,7 @@
 # orvyx-news
 
 A bilingual news website you can run on one VPS (work in progress, see docs/PHASES.md): a public portal (Next.js) in two languages, an admin app (React) to edit everything,
-and a Laravel API behind both. Content: hero, about us, sections, team, gallery, news articles with categories, tags and authors, contact inbox, settings (logo, favicon, currency, social links), users and roles.
+and a Laravel API behind both. Content: hero, about us, sections, team, gallery, news articles with categories, tags and authors, RSS feeds, newsletter list, moderated comments, advertisement slots, contact inbox, settings (logo, favicon, currency, social links), users and roles.
 
 | Part | Where | Stack |
 |------|-------|-------|
@@ -35,7 +35,7 @@ Then open (the `.localhost` names resolve to your machine in modern browsers; no
 First run only: set `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` and `OAUTH_ADMIN_REDIRECT_URI` in `api/.env` (copy `api/.env.example`), then
 `docker compose exec php php artisan migrate --seed`. Change every `change-me` in `.env`.
 
-Optional demo content in English and the second language (not part of `DatabaseSeeder`): `docker compose exec php php artisan db:seed --class="Database\Seeders\Site\SiteDataSeeder"`. Logo and favicon are uploaded in the admin under Settings; the built-in ones show until then. Footer credit: Powered by Orvyx Technologies.
+Optional demo content: an invented newsroom, "The Meridian Post", with staff, categories, tags, authors and 15 stories in English and the second language (not part of `DatabaseSeeder`). `make demo` loads it (or `docker compose exec php php artisan db:seed --class="Database\Seeders\Site\SiteDataSeeder"`); running it again updates the same rows. `make demo-reset` **destroys the database**, rebuilds it, seeds roles, menus and the superadmin, then loads the demo; it refuses to run when `APP_ENV=production`. Logo and favicon are uploaded in the admin under Settings; the built-in ones show until then. Footer credit: Powered by Orvyx Technologies.
 
 Daily commands:
 
@@ -52,7 +52,7 @@ Daily commands:
 | `sh scripts/check-ports.sh` | host ports from `.env` are free or ours |
 | `docker compose exec -T php php artisan scramble:export --path=storage/openapi.json` | re-export the API spec; move `api/storage/openapi.json` to `packages/api-types/openapi.json`, then `pnpm generate:types` |
 
-The optional `Makefile` wraps these (`make up`, `make t FILTER=...`, `make check`, `make security`, `make openapi`, `make web`); nothing depends on it.
+The optional `Makefile` wraps these (`make up`, `make t FILTER=...`, `make check`, `make security`, `make openapi`, `make web`, `make demo`, `make demo-reset`); nothing depends on it.
 
 Browser tests (Playwright, official image): `docker compose --profile e2e run --rm --no-deps -T -w /app/web/portal e2e npx playwright test`.
 

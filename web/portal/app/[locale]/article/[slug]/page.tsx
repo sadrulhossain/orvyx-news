@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     siteName: settings.site_name,
     title: article.seo_title || article.title,
     description: article.seo_description || article.summary,
-    image: article.image?.url,
+    image: article.image?.url ?? settings.logo?.url,
     type: 'article',
     publishedTime: article.published_at,
     modifiedTime: article.updated_at,
