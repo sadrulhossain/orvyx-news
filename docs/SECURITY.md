@@ -79,7 +79,7 @@ Reviewed 2026-12-05 on branch `feature/phase-np5-hardening-demo-data`. Covers th
 | 25 | View counts | `view_count` rises on every API read of an article, so a bot can inflate "most read" | Low | accepted: behind the portal cache it counts regenerations, not readers (DECISIONS 013) |
 | 26 | Writers | No per-author ownership rule: a writer with `articles.update` can edit any non-live article | Low | accepted (DECISIONS 014) |
 | 27 | Newsletter | No double opt-in, so anyone can sign up someone else's address | Low | accepted until a mailer is chosen (DECISIONS 016) |
-| 28 | Dependencies | `composer audit` reports advisories in laravel/framework (numeric validation, fixed in 13.44.1) and symfony/http-kernel, mailer and routing | High | **open**: `composer update` of those packages, then re-run the suite |
+| 28 | Dependencies | `composer audit` reported advisories in laravel/framework (numeric validation, fixed in 13.44.1) and symfony/http-kernel, mailer and routing (fixed in 8.1.12) | High | fixed in phase NP6: laravel/framework 13.45.0, symfony 8.1.x latest; `composer audit` and `pnpm audit` clean |
 
 ## Performance and data (phase NP5)
 
