@@ -13,6 +13,7 @@ import { Dashboard } from './pages/Dashboard'
 import { NotFound } from './pages/errors'
 import { HomepagePage } from './pages/Homepage'
 import { MessagesPage } from './pages/Messages'
+import { NewsletterPage } from './pages/Newsletter'
 import { ProfilePage } from './pages/Profile'
 import { SettingsPage } from './pages/Settings'
 import { about, hero, settings } from './settingsConfig'
@@ -29,7 +30,7 @@ function GalleryPage({ config }: { config: CrudConfig }) {
 }
 
 /** Modules that need more than the plain page; everything else renders CrudPage directly. */
-const pages: Record<string, ComponentType<{ config: CrudConfig }>> = { gallery: GalleryPage, articles: () => <ArticlesPage /> }
+const pages: Record<string, ComponentType<{ config: CrudConfig }>> = { gallery: GalleryPage, articles: () => <ArticlesPage />, newsletter: () => <NewsletterPage /> }
 
 export const router = createBrowserRouter([
   // Public: the OAuth redirect target, the post-logout page and the theme showcase.

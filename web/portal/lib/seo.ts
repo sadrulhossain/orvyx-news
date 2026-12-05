@@ -14,6 +14,8 @@ export function alternates(locale: string, path: string): NonNullable<Metadata['
   return {
     canonical: localePath(locale, path),
     languages: { ...Object.fromEntries(locales.map((code) => [code, localePath(code, path)])), 'x-default': localePath(defaultLocale, path) },
+    // Feed discovery for readers and aggregators (explicit prefix: dotted paths skip the locale proxy).
+    types: { 'application/rss+xml': `/${locale}/feed.xml` },
   }
 }
 

@@ -129,4 +129,10 @@ class Article extends Model
     {
         return $this->hasMany(ArticleRevision::class);
     }
+
+    /** @return HasMany<Comment, $this> */
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
 }

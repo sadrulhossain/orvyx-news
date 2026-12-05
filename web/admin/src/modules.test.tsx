@@ -27,6 +27,13 @@ describe('module configs', () => {
     }
   })
 
+  it('audience: comments edit status only, ads are edit-only, newsletter has its own page', () => {
+    expect(byKey('comments').fields.map((f) => f.name)).toEqual(['status'])
+    expect(byKey('comments').canCreate).toBe(false)
+    expect([byKey('ads').canCreate, byKey('ads').canDelete]).toEqual([false, false])
+    expect(byKey('newsletter').endpoint).toBe('/v1/newsletter-subscribers')
+  })
+
   it('points reorder at <endpoint>/reorder', () => {
     for (const key of ['sections', 'menus']) expect(byKey(key).reorder?.endpoint).toBe(`${byKey(key).endpoint}/reorder`)
   })

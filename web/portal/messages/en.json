@@ -49,7 +49,8 @@
   "notFound": {
     "title": "Page not found",
     "text": "The page you are looking for does not exist or has moved.",
-    "home": "Go to the home page"
+    "home": "Go to the home page",
+    "latest": "Latest stories"
   },
   "legal": {
     "updated": "This text is a general template. Please have it reviewed for your business before relying on it.",
@@ -154,5 +155,45 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {page} of {last}"
+  },
+  "audience": {
+    "feed": {
+      "label": "RSS feed",
+      "category": "RSS feed for {name}"
+    },
+    "newsletter": {
+      "title": "Get the news in your inbox",
+      "text": "Sign up for our newsletter. No spam, unsubscribe any time.",
+      "email": "Email address",
+      "button": "Subscribe",
+      "sending": "Subscribing...",
+      "success": "Thank you! You are on the list.",
+      "errorFields": "Please enter a valid email address.",
+      "errorCaptcha": "The answer to the sum is wrong. Try the new one.",
+      "errorThrottle": "Too many attempts. Please wait a minute.",
+      "errorGeneric": "Something went wrong. Please try again later.",
+      "captcha": "Spam check: what is {question}?",
+      "captchaLoading": "Loading spam check..."
+    },
+    "comments": {
+      "title": "Comments",
+      "none": "No comments yet. Be the first.",
+      "loadFailed": "Comments could not be loaded.",
+      "form": "Leave a comment",
+      "name": "Your name",
+      "email": "Email (never shown)",
+      "body": "Your comment",
+      "send": "Post comment",
+      "sending": "Sending...",
+      "success": "Thank you! Your comment will appear once a moderator has approved it.",
+      "errorFields": "Please check the fields and try again.",
+      "errorCaptcha": "The answer to the sum is wrong. Try the new one.",
+      "errorThrottle": "Too many attempts. Please wait a minute.",
+      "errorGeneric": "Something went wrong. Please try again later.",
+      "captcha": "Spam check: what is {question}?",
+      "captchaLoading": "Loading spam check...",
+      "more": "Show more comments"
+    },
+    "ad": "Advertisement"
   }
 }

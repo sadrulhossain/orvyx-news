@@ -2,6 +2,7 @@ import type { Settings } from '../lib/api'
 import Link from 'next/link'
 import { localePath, type Messages } from '../lib/i18n'
 import { HoursList } from './HoursList'
+import { NewsletterForm } from './NewsletterForm'
 import { SiteLogo } from './SiteLogo'
 import { SocialIcon } from './SocialIcon'
 
@@ -16,7 +17,7 @@ export function Footer({ locale, settings, messages }: { locale: string; setting
   return (
     <footer className="relative overflow-hidden bg-night text-white/80">
       <div aria-hidden="true" className="pointer-events-none absolute -top-32 -end-32 size-96 rounded-full bg-brand-600/25 blur-3xl" />
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 md:py-16 lg:grid-cols-3">
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 md:py-16 lg:grid-cols-4">
         <div className="space-y-4">
           <SiteLogo settings={settings} dark />
           {settings.tagline && <p className="max-w-xs text-white/70">{settings.tagline}</p>}
@@ -61,6 +62,8 @@ export function Footer({ locale, settings, messages }: { locale: string; setting
           </address>
         </div>
 
+        <NewsletterForm locale={locale} messages={messages.audience.newsletter} />
+
         {hasHours && (
           <div className="space-y-3">
             <h2 className="text-sm font-semibold tracking-widest text-accent-400 uppercase">{messages.footer.hours}</h2>
@@ -74,6 +77,9 @@ export function Footer({ locale, settings, messages }: { locale: string; setting
             © {new Date().getFullYear()} {settings.site_name}. {messages.footer.rights}
           </p>
           <nav aria-label={messages.footer.legal} className="flex gap-5">
+            <a href={`/${locale}/feed.xml`} className={link}>
+              {messages.audience.feed.label}
+            </a>
             <Link href={localePath(locale, '/privacy')} className={link}>
               {messages.footer.privacy}
             </Link>

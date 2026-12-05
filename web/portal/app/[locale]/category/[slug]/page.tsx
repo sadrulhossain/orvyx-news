@@ -5,7 +5,7 @@ import { JsonLd } from '../../../../components/JsonLd'
 import { ArticleGrid } from '../../../../components/news/ArticleCard'
 import { Pagination, pageParam } from '../../../../components/news/Pagination'
 import { getArticles, getCategories, getSettings } from '../../../../lib/api'
-import { getMessages, isLocale, localePath } from '../../../../lib/i18n'
+import { fill, getMessages, isLocale, localePath } from '../../../../lib/i18n'
 import { breadcrumbJsonLd, pageMetadata } from '../../../../lib/seo'
 
 type Props = { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ page?: string }> }
@@ -44,6 +44,11 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
       <JsonLd data={breadcrumbJsonLd(trail, locale)} />
       <h1 className="font-display text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{category.name}</h1>
+      <p className="mt-2">
+        <a href={`/${locale}/category/${slug}/feed.xml`} className="text-sm font-semibold text-brand-700 hover:underline">
+          {fill(messages.audience.feed.category, { name: category.name })}
+        </a>
+      </p>
 
       {children.length > 0 && (
         <nav aria-label={t.subcategories} className="mt-4 flex flex-wrap gap-2">

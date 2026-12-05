@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\AdSlot;
 use App\Models\Article;
 use App\Models\Author;
 use App\Models\Category;
@@ -45,7 +46,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Public content changes -> queued signed webhook so the portal revalidates its cache.
         foreach ([
-            Article::class, Author::class, Category::class, GalleryItem::class, Section::class,
+            AdSlot::class, Article::class, Author::class, Category::class, GalleryItem::class, Section::class,
             Setting::class, Tag::class, TeamMember::class,
         ] as $model) {
             $model::observe(ContentObserver::class);
@@ -53,6 +54,8 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(10)->by($request->ip().'|'.strtolower((string) $request->input('email'))));
         RateLimiter::for('contact', fn (Request $request) => Limit::perMinute(config('contact.per_minute'))->by($request->ip()));
+        RateLimiter::for('newsletter', fn (Request $request) => Limit::perMinute(config('contact.per_minute'))->by($request->ip()));
+        RateLimiter::for('comments', fn (Request $request) => Limit::perMinute(config('contact.per_minute'))->by($request->ip()));
 
         Gate::policy(Role::class, RolePolicy::class);
 

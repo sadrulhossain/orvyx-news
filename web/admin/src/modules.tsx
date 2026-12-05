@@ -251,4 +251,68 @@ export const modules: CrudConfig[] = [
       { name: 'bio', label: 'Bio', type: 'textarea', bilingual: true },
     ],
   },
+  {
+    key: 'comments',
+    path: '/comments',
+    title: 'Comments',
+    noun: 'Comment',
+    endpoint: '/v1/comments',
+    canCreate: false,
+    rowLabel: (r) => `${String(r.name)}: ${String(r.body).slice(0, 40)}`,
+    columns: [
+      { key: 'status', header: 'Status', render: (r) => (r.status === 'pending' ? <strong>Pending</strong> : String(r.status)) },
+      { key: 'name', header: 'From' },
+      { key: 'body', header: 'Comment', render: (r) => <span className="line-clamp-2 max-w-md">{String(r.body)}</span> },
+      { key: 'article', header: 'Article', render: (r) => String((r.article as { title?: string } | undefined)?.title ?? '') },
+    ],
+    fields: [
+      {
+        name: 'status',
+        label: 'Status',
+        type: 'select',
+        required: true,
+        hint: 'Only approved comments are shown to readers.',
+        options: [
+          { value: 'pending', label: 'Pending' },
+          { value: 'approved', label: 'Approved' },
+          { value: 'rejected', label: 'Rejected' },
+        ],
+      },
+    ],
+  },
+  {
+    // The screen is NewsletterPage (search + CSV export); this entry gives it a route and its permission gate.
+    key: 'newsletter',
+    path: '/newsletter',
+    title: 'Newsletter',
+    noun: 'Subscriber',
+    endpoint: '/v1/newsletter-subscribers',
+    canCreate: false,
+    columns: [
+      { key: 'email', header: 'Email' },
+      { key: 'locale', header: 'Language' },
+    ],
+    fields: [],
+  },
+  {
+    key: 'ads',
+    path: '/ads',
+    title: 'Advertisements',
+    noun: 'Advertisement',
+    endpoint: '/v1/ads',
+    canCreate: false,
+    canDelete: false,
+    rowLabel: (r) => String(r.name),
+    columns: [
+      { key: 'name', header: 'Placement' },
+      { key: 'image_url', header: 'Image', render: (r) => (r.image_url ? <img src={String(r.image_url)} alt="" className="h-10 max-w-32 rounded object-contain" /> : null) },
+      { key: 'is_active', header: 'Live', render: (r) => yesNo(r.is_active) },
+    ],
+    fields: [
+      { name: 'image_url', label: 'Image URL', hint: 'Full https address of the banner image.' },
+      { name: 'link_url', label: 'Link URL', hint: 'Where a click goes.' },
+      { name: 'alt', label: 'Alt text' },
+      { name: 'is_active', label: 'Show on the site', type: 'checkbox', initial: false, hint: 'Needs an image.' },
+    ],
+  },
 ]

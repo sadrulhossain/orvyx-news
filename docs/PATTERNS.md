@@ -132,3 +132,9 @@ singleton reference: Settings. Paths below are relative to `api/app` unless note
 - Lists use `components/news/ArticleCard` (variants lead, card, row, compact) and `Pagination` with `pageParam()`; pages build links with `localePath()`.
 - Text with placeholders: `fill(messages.news.x, { name })`. Add every key to `en.json` and `second.json`.
 - Structured data lives in `lib/seo.ts`; a page that has a category also emits `breadcrumbJsonLd`.
+
+## Audience (NP4)
+- Public forms beyond contact: FormRequest uses the `ChecksCaptcha` trait (`captchaRules()` + `after()`), its own named limiter in `AppServiceProvider`, answer `{"data":{"received":true}}`. In the portal use `components/useCaptcha.ts` and `lib/proxy.ts` `forward()` for the `app/api/*` route; copy the honeypot block from `NewsletterForm`.
+- Data that changes without a content webhook (comments) is fetched in the browser through a no-store proxy route, not in a server component.
+- CSV downloads: `streamDownload` + `fputcsv`, every cell through a formula guard (`NewsletterController::safeCell`). The admin downloads with fetch + token, not the JSON client.
+- Fixed placements (homepage slots, ad slots): constant list on the model, rows seeded with `firstOrCreate`, edit-only routes.
